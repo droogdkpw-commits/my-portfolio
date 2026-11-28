@@ -159,7 +159,8 @@ def main() -> int:
     log(f"Публичных репозиториев: {len(repos)}")
 
     cards = build_cards(repos)
-    log(f"Карточек сгенерировано: {cards.count('class=\"gh-card\"')}")
+    card_count = cards.count('<a class="gh-card"')
+    log(f"Карточек сгенерировано: {card_count}")
 
     content, sha = read_index(owner)
     new_content, changed = inject_block(content, cards)
