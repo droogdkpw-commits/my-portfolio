@@ -1,0 +1,39 @@
+# DROOG.DIGITAL — автоматическое обновление карточек проектов на портфолио.
+#
+# Запускается:
+#   * ежедневно по расписанию (03:17 UTC);
+#   * вручную (кнопка "Run workflow" на вкладке Actions);
+#   * при изменении самого скрипта update_portfolio.py.
+#
+# ВНИМАНИЕ: чтобы пушить в репозиторий, нужен permissions.contents: write
+# (GITHUB_TOKEN по умолчанию имеет права на запись в свой репозиторий).
+
+name: Auto-update projects
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch: {}
+  push:
+    paths:
+      - "update_portfolio.py"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run portfolio updater
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python update_portfolio.py
