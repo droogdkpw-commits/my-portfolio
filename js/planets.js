@@ -223,7 +223,7 @@
     }
 
     var PLANETS = [
-      { x: -21, y: 13, z: -24, r: 5.4, base: '#153e5c', mid: '#2e86c1', band: '#85c1e9', band2: '#1b4f72', cap: '#d6eaf8', glow: '#4fc3ff', ring: true, speed: 0.05, rocky: false, spot: true, label: 'AURELIA // 01' },
+      { x: -21, y: 13, z: -24, r: 5.4, base: '#153e5c', mid: '#2e86c1', band: '#85c1e9', band2: '#1b4f72', cap: '#d6eaf8', glow: '#4fc3ff', ring: true, speed: 0.05, rocky: false, spot: true },
       { x: 20, y: 9, z: -21, r: 3.6, base: '#5b1f18', mid: '#c0392b', band: '#e6b0aa', band2: '#7b241c', cap: '#f5cba7', glow: '#ff6b5b', ring: false, speed: 0.09, rocky: true, label: 'RUBRA // 02' },
       { x: -19, y: -8, z: -18, r: 4.1, base: '#0b3c3a', mid: '#1abc9c', band: '#a3e4d7', band2: '#0e6251', cap: '#e8f8f5', glow: '#2ef2c0', ring: true, speed: 0.045, rocky: false, label: 'VERDIS // 03' },
       { x: 18, y: -12, z: -16, r: 3.0, base: '#3b1d4e', mid: '#8e44ad', band: '#d7bde2', band2: '#4a235a', cap: '#f4ecf7', glow: '#c77dff', ring: false, speed: 0.12, rocky: true, moon: true, label: 'VIOLA // 04' },
@@ -296,13 +296,16 @@
       }
 
       // name label
-      var label = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: labelTexture(p.label), transparent: true, opacity: 0.36,
-        depthWrite: false, blending: THREE.AdditiveBlending
-      }));
-      label.scale.set(p.r * 2.4, p.r * 0.3, 1);
-      label.position.set(p.x, p.y + p.r * 1.12, p.z + 0.5);
-      group.add(label);
+      var label = null;
+      if (p.label) {
+        label = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: labelTexture(p.label), transparent: true, opacity: 0.36,
+          depthWrite: false, blending: THREE.AdditiveBlending
+        }));
+        label.scale.set(p.r * 2.4, p.r * 0.3, 1);
+        label.position.set(p.x, p.y + p.r * 1.12, p.z + 0.5);
+        group.add(label);
+      }
 
       // moon
       var moon = null;
