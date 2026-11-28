@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сайт за 1 час — DROOG.DIGITAL</title>
+<meta name="description" content="Готовый макет адаптирую под ваш бизнес и запускаю сайт за 60 минут. Лендинг 19 900 ₽, сайт с заявками в Telegram 34 900 ₽. Предоплата 50%, остаток после запуска.">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2305060a'/%3E%3Cpath d='M14 18h16c12 0 20 6 20 14s-8 14-20 14H14V18zm10 8v12h6c6 0 10-2 10-6s-4-6-10-6h-6z' fill='%2300ff9d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060a;--panel:#0a0d12;--panel2:#0e1218;--ink:#eef7f2;--muted:#8a9a94;--dim:#55635e;--green:#00ff9d;--cyan:#21e6ff;--line:rgba(0,255,157,.16);--mono:"JetBrains Mono",Consolas,monospace;--display:"Unbounded","Segoe UI",sans-serif;--text:"Inter","Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);line-height:1.6;overflow-x:hidden;background-image:radial-gradient(circle at 85% 0%,rgba(0,255,157,.10),transparent 45%),radial-gradient(circle at 0% 40%,rgba(33,230,255,.07),transparent 40%)}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit;border:0;background:none;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(5,6,10,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar__in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+.logo{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.1em}
+.logo em{font-style:normal;color:var(--green)}
+.topbar__timer{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--green);text-align:center}
+.topbar__timer b{font-size:16px}
+.topbar__cta{padding:10px 16px;border:1px solid var(--green);background:var(--green);color:#001a0f;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.topbar__cta:hover{background:var(--cyan);border-color:var(--cyan)}
+.flag{background:linear-gradient(90deg,rgba(0,255,157,.12),rgba(33,230,255,.08));border-bottom:1px solid var(--line)}
+.flag__in{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 0;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.flag b{color:var(--green)}
+.hero{padding:clamp(48px,7vw,92px) 0 40px}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--green);text-transform:uppercase;margin-bottom:20px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,5.6vw,78px);line-height:.94;letter-spacing:-.04em;margin-bottom:22px}
+h1 em{font-style:normal;color:var(--green);text-shadow:0 0 42px rgba(0,255,157,.35)}
+.hero__lead{color:var(--muted);font-size:clamp(15px,1.4vw,18px);max-width:560px;margin-bottom:26px}
+.hero__lead b{color:var(--ink);font-weight:500}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;padding:16px 24px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);transition:.25s}
+.btn--solid{background:var(--green);border-color:var(--green);color:#001a0f;font-weight:700;box-shadow:0 0 38px rgba(0,255,157,.2)}
+.btn--solid:hover{background:var(--cyan);border-color:var(--cyan)}
+.btn--ghost:hover{border-color:var(--green);color:var(--green)}
+.hero__stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);max-width:520px}
+.stat{background:#07090d;padding:14px 16px}
+.stat b{display:block;font-family:var(--display);font-size:24px;line-height:1;color:var(--green)}
+.stat span{display:block;margin-top:6px;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.hero__card{border:1px solid var(--line);background:linear-gradient(160deg,#0b1110,#070a0d);padding:26px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.hero__card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(0,255,157,.035) 13px 14px);pointer-events:none}
+.hero__card h3{font-family:var(--display);font-size:16px;font-weight:500;margin-bottom:16px}
+.slot{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);font-family:var(--mono);font-size:11px}
+.slot:last-of-type{border-bottom:0}
+.slot i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);display:inline-block;margin-right:8px}
+.slot.is-busy i{background:#ff5f57;box-shadow:0 0 10px #ff5f57}
+.slot span{color:var(--dim);font-size:9px;letter-spacing:.1em}
+.hero__card .mini{margin-top:18px;font-family:var(--mono);font-size:9px;line-height:1.7;color:var(--dim)}
+.hero__card .mini b{color:var(--green)}
+.section{padding:clamp(56px,7vw,88px) 0;border-top:1px solid rgba(255,255,255,.05)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-family:var(--display);font-size:clamp(26px,3.4vw,44px);line-height:1;letter-spacing:-.03em}
+.sec-head p{color:var(--muted);font-size:13px;max-width:420px;line-height:1.7}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.feat{border:1px solid var(--line);background:var(--panel);padding:22px;transition:.25s}
+.feat:hover{border-color:var(--green);transform:translateY(-3px)}
+.feat b{display:block;font-family:var(--display);font-size:15px;font-weight:500;margin-bottom:8px}
+.feat p{font-size:12px;line-height:1.65;color:var(--muted)}
+.feat i{display:block;width:26px;height:2px;background:var(--green);margin-bottom:16px;box-shadow:0 0 12px rgba(0,255,157,.6)}
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.demo{position:relative;display:block;border:1px solid var(--line);overflow:hidden;background:#07090d}
+.demo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:.4s;filter:saturate(.9)}
+.demo:hover img{transform:scale(1.03);filter:saturate(1.1)}
+.demo span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);padding:5px 9px;font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);backdrop-filter:blur(6px)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.plan{border:1px solid var(--line);background:var(--panel);padding:26px;display:flex;flex-direction:column;position:relative}
+.plan--hot{border-color:var(--green);background:linear-gradient(170deg,rgba(0,255,157,.07),#07090d 55%);box-shadow:0 0 50px rgba(0,255,157,.08)}
+.plan__tag{position:absolute;top:-1px;right:-1px;background:var(--green);color:#001a0f;font-family:var(--mono);font-size:8px;letter-spacing:.16em;padding:6px 10px;font-weight:700}
+.plan h3{font-family:var(--display);font-size:17px;font-weight:500;margin-bottom:6px}
+.plan .price{font-family:var(--display);font-size:38px;font-weight:700;line-height:1;margin:16px 0 4px;color:var(--ink)}
+.plan .price s{font-family:var(--text);font-size:14px;color:var(--dim);font-weight:400;margin-left:10px}
+.plan .note{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.08em;margin-bottom:18px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:22px;flex:1}
+.plan li{font-size:12px;color:var(--muted);padding-left:18px;position:relative;line-height:1.5}
+.plan li::before{content:"→";position:absolute;left:0;color:var(--green);font-size:10px}
+.plan .btn{width:100%}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.step{border-top:1px solid var(--line);padding-top:18px}
+.step b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--green);margin-bottom:8px}
+.step strong{display:block;font-family:var(--display);font-size:14px;font-weight:500;margin-bottom:6px}
+.step p{font-size:11px;color:var(--muted);line-height:1.6}
+.guarantee{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;border:1px solid var(--line);background:linear-gradient(140deg,rgba(0,255,157,.06),#07090d);padding:34px}
+.guarantee h2{font-family:var(--display);font-size:clamp(24px,3vw,36px);line-height:1.05;margin-bottom:14px}
+.guarantee p{color:var(--muted);font-size:13px;line-height:1.75;max-width:520px}
+.guarantee ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--ink)}
+.guarantee li::before{content:"✓";color:var(--green);margin-right:8px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qa{border:1px solid var(--line);background:var(--panel);padding:20px}
+.qa b{display:block;font-size:13px;margin-bottom:6px}
+.qa p{font-size:12px;color:var(--muted);line-height:1.65}
+.form-wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.form-intro h2{font-family:var(--display);font-size:clamp(26px,3.2vw,42px);line-height:1.05;margin-bottom:14px}
+.form-intro p{color:var(--muted);font-size:13px;line-height:1.75;max-width:440px;margin-bottom:22px}
+.form-intro .contact{font-family:var(--mono);font-size:11px;color:var(--green);border-bottom:1px solid rgba(0,255,157,.3);display:inline-block;padding-bottom:3px}
+form{border:1px solid var(--line);background:var(--panel);padding:24px}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:#04060a;border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:11px;padding:12px;outline:none;border-radius:0;appearance:none}
+.field textarea{min-height:70px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2300ff9d'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+form .btn{width:100%;margin-top:6px}
+.form-note{margin-top:10px;font-family:var(--mono);font-size:8px;line-height:1.6;color:var(--dim)}
+.ok{display:none;margin-top:12px;border:1px solid rgba(0,255,157,.35);background:rgba(0,255,157,.06);padding:12px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--green);text-align:center}
+.ok.is-on{display:block}
+footer{border-top:1px solid var(--line);padding:30px 0;margin-top:20px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.foot a{color:var(--green)}
+.reveal{opacity:0;transform:translateY(20px);transition:.8s cubic-bezier(.22,1,.36,1)}
+.reveal.is-in{opacity:1;transform:none}
+@media(max-width:980px){.hero__grid,.form-wrap,.guarantee{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.demos{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr}.faq{grid-template-columns:1fr}.hero__card{max-width:520px}}
+@media(max-width:600px){.grid4,.demos,.steps{grid-template-columns:1fr}.topbar__timer{display:none}.wrap{padding:0 16px}.hero__stats{grid-template-columns:1fr}.plan .price{font-size:32px}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap topbar__in">
+  <a class="logo" href="https://droogdkpw-commits.github.io/my-portfolio/">DROOG<em>.DIGITAL</em></a>
+  <div class="topbar__timer">ДО КОНЦА ДНЯ <b id="topTimer">--:--:--</b></div>
+  <a class="topbar__cta" href="#lead">Забронировать слот</a>
+</div></div>
+
+<div class="flag"><div class="wrap flag__in">
+  <span>⚡ Экспресс-запуск</span><span>·</span><span>сегодня свободно <b>3 слота</b></span><span>·</span><span>предоплата 50%</span><span>·</span><span>остаток после запуска</span>
+</div></div>
+
+<header class="hero"><div class="wrap hero__grid">
+  <div>
+    <div class="kicker">// Экспресс-производство сайтов · Москва · 24/7</div>
+    <h1>САЙТ<br>ЗА <em>1 ЧАС</em>.<br>СЕГОДНЯ.</h1>
+    <p class="hero__lead">У меня уже есть <b>40 готовых живых макетов</b>. Беру подходящий, адаптирую под ваш бизнес, подключаю домен и запускаю <b>в течение 60 минут</b> после предоплаты. Без агентства и месяцев согласований.</p>
+    <div class="cta-row">
+      <a class="btn btn--solid" href="#lead">Забронировать слот <span>↗</span></a>
+      <a class="btn btn--ghost" href="#demos">Посмотреть макеты <span>▶</span></a>
+    </div>
+    <div class="hero__stats">
+      <div class="stat"><b>40+</b><span>живых макетов</span></div>
+      <div class="stat"><b>60</b><span>минут на запуск</span></div>
+      <div class="stat"><b>19 900 ₽</b><span>старт под ключ</span></div>
+    </div>
+  </div>
+  <div class="hero__card">
+    <h3>СЛОТЫ НА СЕГОДНЯ</h3>
+    <div class="slot"><div><i></i>10:00 — 12:00</div><span>ЗАНЯТО</span></div>
+    <div class="slot is-busy"><div><i></i>12:00 — 14:00</div><span>ЗАНЯТО</span></div>
+    <div class="slot"><div><i></i>14:00 — 16:00</div><span>СВОБОДНО</span></div>
+    <div class="slot"><div><i></i>16:00 — 18:00</div><span>СВОБОДНО</span></div>
+    <div class="slot"><div><i></i>18:00 — 20:00</div><span>СВОБОДНО</span></div>
+    <div class="mini">Запуск в порядке очереди.<br><b>Предоплата 50%</b> фиксирует слот и цену.</div>
+  </div>
+</div></header>
+
+<section class="section" id="what"><div class="wrap">
+  <div class="sec-head"><h2>Что вы получаете<br>за 60 минут</h2><p>Не «картинку на почту», а полностью работающий сайт на вашем домене. Всё, что нужно, чтобы начать принимать заявки сегодня.</p></div>
+  <div class="grid4">
+    <div class="feat reveal"><i></i><b>Готовый дизайн</b><p>Беру один из 40 живущих макетов и адаптирую под вашу нишу, фирменные цвета, услуги и цены.</p></div>
+    <div class="feat reveal"><i></i><b>Ваши контакты</b><p>Телефон, почта, WhatsApp, карта — всё кликабельное и проверенное. Никаких «рыбных» текстов.</p></div>
+    <div class="feat reveal"><i></i><b>Заявки в Telegram</b><p>Форма отправляет заявку прямо вам в Telegram. Плюс кнопки WhatsApp и звонка.</p></div>
+    <div class="feat reveal"><i></i><b>Домен и запуск</b><p>Помогу с доменом, подключу SSL и опубликую сайт. Вы получаете рабочую ссылку.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="demos"><div class="wrap">
+  <div class="sec-head"><h2>Макеты, которые<br>уже работают</h2><p>6 из 40 живых проектов — строительство, авто, медицина, мебель, логистика, B2B. Нажмите и посмотрите в браузере.</p></div>
+  <div class="demos">
+    <a class="demo" href="https://droogdkpw-commits.github.io/demo-sites-3-2026/artvill-01/" target="_blank" rel="noopener"><img src="img/01.jpg" alt="Строительство" loading="lazy"><span>Строительство →</span></a>
+    <a class="demo" href="https://droogdkpw-commits.github.io/demo-sites-3-2026/trafik-avtokompleks-04/" target="_blank" rel="noopener"><img src="img/02.jpg" alt="Автосервис" loading="lazy"><span>Автосервис →</span></a>
+    <a class="demo" href="https://droogdkpw-commits.github.io/demo-sites-3-2026/vtm-yug-klinika-08/" target="_blank" rel="noopener"><img src="img/03.jpg" alt="Медицина" loading="lazy"><span>Медицина →</span></a>
+    <a class="demo" href="https://droogdkpw-commits.github.io/demo-sites-3-2026/jim-wood-mebelnaya-studiya-12/" target="_blank" rel="noopener"><img src="img/04.jpg" alt="Мебель" loading="lazy"><span>Мебель →</span></a>
+    <a class="demo" href="https://droogdkpw-commits.github.io/demo-sites-3-2026/pereezd-pro-muvingovaya-kompaniya-15/" target="_blank" rel="noopener"><img src="img/05.jpg" alt="Логистика" loading="lazy"><span>Логистика →</span></a>
+    <a class="demo" href="https://droogdkpw-commits.github.io/demo-sites-3-2026/ekspress-otchetnost-kompaniya-po-buhgalt-18/" target="_blank" rel="noopener"><img src="img/06.jpg" alt="B2B" loading="lazy"><span>B2B →</span></a>
+  </div>
+</div></section>
+
+<section class="section" id="pricing"><div class="wrap">
+  <div class="sec-head"><h2>Три формата.<br>Одна цена — сегодня.</h2><p>Цена фиксируется при предоплате. Доплат «потом» нет: состав работ согласуем до старта.</p></div>
+  <div class="plans">
+    <div class="plan">
+      <h3>Экспресс-лендинг</h3>
+      <div class="price">19 900 ₽<s>29 900 ₽</s></div>
+      <div class="note">запуск сегодня · предоплата 9 950 ₽</div>
+      <ul><li>1 страница, 6–8 блоков</li><li>адаптив под телефон</li><li>форма заявки + WhatsApp</li><li>домен и хостинг подключу</li><li>анимации и калькулятор</li></ul>
+      <a class="btn btn--ghost" href="#lead">Забронировать <span>→</span></a>
+    </div>
+    <div class="plan plan--hot">
+      <span class="plan__tag">ВЫБИРАЮТ ЧАЩЕ</span>
+      <h3>Сайт с заявками в Telegram</h3>
+      <div class="price">34 900 ₽<s>49 900 ₽</s></div>
+      <div class="note">запуск сегодня · предоплата 17 450 ₽</div>
+      <ul><li>всё из «Лендинга»</li><li>заявки мгновенно в Telegram-бот</li><li>калькулятор под нишу</li><li>аналитика и цели</li><li>14 дней правок бесплатно</li></ul>
+      <a class="btn btn--solid" href="#lead">Забронировать <span>↗</span></a>
+    </div>
+    <div class="plan">
+      <h3>Полный комплект</h3>
+      <div class="price">59 900 ₽<s>79 900 ₽</s></div>
+      <div class="note">запуск сегодня · предоплата 29 950 ₽</div>
+      <ul><li>до 5 страниц</li><li>тексты и структура под конверсию</li><li>интеграция с CRM</li><li>месяц поддержки</li><li>обучение и передача доступов</li></ul>
+      <a class="btn btn--ghost" href="#lead">Забронировать <span>→</span></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" id="how"><div class="wrap">
+  <div class="sec-head"><h2>60 минут —<br>по шагам</h2><p>Вы платите предоплату, присылаете контакты и фото — дальше я работаю, вы наблюдаете.</p></div>
+  <div class="steps">
+    <div class="step"><b>00:00</b><strong>Старт</strong><p>Предоплата, бриф на 10 минут, доступы.</p></div>
+    <div class="step"><b>00:10</b><strong>Адаптация</strong><p>Меняю цвета, тексты, услуги и цены под вас.</p></div>
+    <div class="step"><b>00:30</b><strong>Заявки</strong><p>Подключаю форму в Telegram, WhatsApp и звонок.</p></div>
+    <div class="step"><b>00:45</b><strong>Домен</strong><p>Публикую сайт, проверяю на телефоне и ПК.</p></div>
+    <div class="step"><b>01:00</b><strong>Запуск</strong><p>Отдаю ссылку, доступы и краткую инструкцию.</p></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="guarantee">
+    <div>
+      <h2>Гарантия без риска</h2>
+      <p>Работаю по договору. Предоплата 50% фиксирует слот и цену, остаток — после запуска и проверки сайта. Если результат не понравится на этапе макета — верну предоплату.</p>
+    </div>
+    <ul>
+      <li>Договор и чек</li>
+      <li>Остаток после запуска</li>
+      <li>14 дней правок бесплатно</li>
+      <li>Все доступы передаю вам</li>
+      <li>Сайт не «умрёт» после сдачи</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="section" id="faq"><div class="wrap">
+  <div class="sec-head"><h2>Частые вопросы</h2><p>Если чего-то нет в списке — напишите, отвечу в течение 15 минут в рабочее время.</p></div>
+  <div class="faq">
+    <div class="qa"><b>Это правда за 1 час?</b><p>Да, если берём готовый макет и меняем контент/цвета/контакты. Кастомный дизайн с нуля — от 3 дней, обсуждаем отдельно.</p></div>
+    <div class="qa"><b>Что нужно от меня?</b><p>Название, телефон, адрес, список услуг и цены, логотип (если есть), фото (если есть). Всё остальное — моя работа.</p></div>
+    <div class="qa"><b>Как оплатить?</b><p>Перевод по СБП или на карту, для ООО/ИП — счёт. Предоплата 50%, остаток после запуска.</p></div>
+    <div class="qa"><b>А если у меня уже есть сайт?</b><p>Сделаю редизайн на базе готового макета или новый. Старый сайт не трогаю до запуска нового.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="lead"><div class="wrap form-wrap">
+  <div class="form-intro">
+    <h2>Забронируйте<br>слот на сегодня</h2>
+    <p>Оставьте контакт — свяжусь в течение 15 минут, покажу 2–3 подходящих макета и назову точную цену. Без навязчивых звонков.</p>
+    <a class="contact" href="mailto:taknadavlad@gmail.com">taknadavlad@gmail.com</a>
+    <p style="margin-top:18px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase">Москва · удалённо · пн–сб 10:00–22:00 MSK</p>
+  </div>
+  <form id="leadForm">
+    <label class="field"><span>Как вас зовут *</span><input name="name" required placeholder="Иван"></label>
+    <label class="field"><span>Телефон / Telegram *</span><input name="contact" required placeholder="+7 999 000-00-00"></label>
+    <label class="field"><span>Ниша</span>
+      <select name="niche"><option>Строительство и ремонт</option><option>Автосервис / детейлинг</option><option>Стоматология / медицина</option><option>Производство мебели</option><option>Логистика / грузоперевозки</option><option>B2B-услуги</option><option>Другое</option></select>
+    </label>
+    <label class="field"><span>Какой формат</span>
+      <select name="budget"><option>Экспресс-лендинг — 19 900 ₽</option><option>Сайт с заявками в Telegram — 34 900 ₽</option><option>Полный комплект — 59 900 ₽</option><option>Нужна консультация</option></select>
+    </label>
+    <label class="field"><span>Задача</span><textarea name="message" placeholder="Например: нужен сайт для стоматологии, запуск сегодня"></textarea></label>
+    <button class="btn btn--solid" type="submit">Забронировать слот <span>↗</span></button>
+    <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку данных. Заявка уходит в Telegram; если бот офлайн — откроется письмо.</p>
+    <div class="ok" id="ok">ЗАЯВКА ПРИНЯТА. СВЯЖУСЬ В ТЕЧЕНИЕ 15 МИНУТ.</div>
+  </form>
+</div></section>
+
+<footer><div class="wrap foot">
+  <span>© 2026 DROOG.DIGITAL · цифровая мастерская</span>
+  <span><a href="https://droogdkpw-commits.github.io/my-portfolio/">Портфолио</a> · <a href="https://droogdkpw-commits.github.io/demo-sites-3-2026/">20 демо-сайтов</a></span>
+  <span>Сделано вручную · Москва</span>
+</div></footer>
+
+<script>
+(function(){
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var now=new Date(); var end=new Date(now); end.setHours(23,59,59,999);
+    var d=Math.max(0,end-now); var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+    var t=pad(h)+':'+pad(m)+':'+pad(s); document.getElementById('topTimer').textContent=t;
+  }
+  tick(); setInterval(tick,1000);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  var form=document.getElementById('leadForm'), ok=document.getElementById('ok');
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var data=Object.fromEntries(new FormData(form).entries());
+    var sent=false;
+    try{
+      var ctrl=new AbortController(); var to=setTimeout(function(){ctrl.abort()},2500);
+      var res=await fetch('http://127.0.0.1:8081/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctrl.signal});
+      clearTimeout(to); sent=res.ok;
+    }catch(err){sent=false}
+    ok.textContent=sent?'ЗАЯВКА ПРИНЯТА. СВЯЖУСЬ В ТЕЧЕНИЕ 15 МИНУТ.':'ОТКРЫВАЮ ПИСЬМО НА EMAIL — ОТПРАВЬТЕ ЕГО, И Я ОТВЕЧУ.';
+    ok.classList.add('is-on');
+    if(!sent){
+      var body=encodeURIComponent('Имя: '+data.name+'\nКонтакт: '+data.contact+'\nНиша: '+data.niche+'\nФормат: '+data.budget+'\nЗадача: '+(data.message||'')+'\nИсточник: express');
+      location.href='mailto:taknadavlad@gmail.com?subject='+encodeURIComponent('Сайт за 1 час — заявка')+'&body='+body;
+    }
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
