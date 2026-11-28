@@ -480,7 +480,14 @@
     if (count) count.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
     $$('.reel__item').forEach((b, i) => b.classList.toggle('is-active', i === idx));
     const activeItem = $$('.reel__item')[idx];
-    if (activeItem) activeItem.scrollIntoView({ block: 'nearest' });
+    const reelList = $('#reelList');
+    if (activeItem && reelList) {
+      const lr = reelList.getBoundingClientRect();
+      const ir = activeItem.getBoundingClientRect();
+      if (ir.top < lr.top || ir.bottom > lr.bottom) {
+        reelList.scrollTop += ir.top - lr.top - lr.height / 2 + ir.height / 2;
+      }
+    }
     $$('#progress i').forEach((seg, i) => {
       seg.classList.toggle('done', i < idx);
       seg.classList.toggle('active', i === idx);
