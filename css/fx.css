@@ -144,9 +144,16 @@ body { overflow-x: hidden; max-width: 100vw; }
   border-top: 1px solid var(--line);
 }
 .fx-stack__pin {
-  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+  position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
   padding: 90px 0 70px; overflow: hidden;
 }
+.fx-stack__pin::before {
+  content: "STACK"; position: absolute; right: 2vw; bottom: -3vh; z-index: 0;
+  font-family: var(--display); font-weight: 800; font-size: clamp(140px, 22vw, 360px);
+  line-height: 0.8; color: transparent; -webkit-text-stroke: 1px rgba(0, 255, 157, 0.07);
+  pointer-events: none; user-select: none;
+}
+.fx-stack .section__head, .fx-stack__viewport, .fx-stack__hint { position: relative; z-index: 1; }
 .fx-stack .section__head {
   max-width: 1500px; margin: 0 auto 44px; padding: 0 var(--pad); width: 100%;
 }
@@ -156,18 +163,24 @@ body { overflow-x: hidden; max-width: 100vw; }
 }
 .fx-stack__card {
   position: relative; width: min(360px, 78vw); min-height: 330px; flex: 0 0 auto;
-  border: 1px solid var(--line); background: linear-gradient(165deg, #0a0f0d, #05060a);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(420px circle at 12% 0%, rgba(0, 255, 157, 0.09), transparent 55%),
+    linear-gradient(165deg, #0b1210, #05070b);
   padding: 24px; display: flex; flex-direction: column; overflow: hidden;
-  transition: border-color 0.3s, transform 0.4s var(--ease);
+  transition: border-color 0.3s, transform 0.4s var(--ease), box-shadow 0.3s;
 }
-.fx-stack__card:hover { border-color: var(--line-strong); transform: translateY(-6px); }
+.fx-stack__card:hover {
+  border-color: var(--line-strong); transform: translateY(-6px);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 255, 157, 0.06);
+}
 .fx-stack__card::before {
-  content: ""; position: absolute; inset: -1px; z-index: -1; opacity: 0.55;
-  background: conic-gradient(from var(--fx-a, 0deg), transparent 0 62%, rgba(0, 255, 157, 0.5) 78%, rgba(33, 230, 255, 0.5) 92%, transparent 100%);
-  animation: fxRotateBorder 5s linear infinite;
+  content: ""; position: absolute; left: 0; top: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green), var(--cyan), transparent);
+  background-size: 220% 100%; opacity: 0.75;
+  animation: fxBorderSlide 4.5s linear infinite;
 }
-@keyframes fxRotateBorder { to { --fx-a: 360deg; } }
-@property --fx-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes fxBorderSlide { to { background-position: 220% 0; } }
 .fx-stack__num {
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; color: var(--green);
 }
