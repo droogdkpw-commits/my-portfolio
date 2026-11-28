@@ -18,7 +18,8 @@
     document.body.appendChild(canvas);
 
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    var maxDpr = window.innerWidth < 700 ? 1.15 : 1.5;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x000000, 0);
 
@@ -51,6 +52,44 @@
       color: 0xbfe9ff, size: 0.075, transparent: true, opacity: 0.75,
       blending: THREE.AdditiveBlending, depthWrite: false
     })));
+
+    /* ---------- galaxy spiral ---------- */
+    var galCount = 1800;
+    var galPos = new Float32Array(galCount * 3);
+    for (var g = 0; g < galCount; g++) {
+      var arm = g % 3;
+      var tArm = Math.pow(Math.random(), 0.7) * 5.2;
+      var radius = 3 + tArm * 5.4;
+      var angle = tArm * 2.4 + arm * 2.094 + (Math.random() - 0.5) * 0.45;
+      galPos[g * 3] = Math.cos(angle) * radius + (Math.random() - 0.5) * 2.2;
+      galPos[g * 3 + 1] = Math.sin(angle) * radius * 0.42 + (Math.random() - 0.5) * 2;
+      galPos[g * 3 + 2] = -42 - Math.random() * 12;
+    }
+    var galGeo = new THREE.BufferGeometry();
+    galGeo.setAttribute('position', new THREE.BufferAttribute(galPos, 3));
+    var galaxy = new THREE.Points(galGeo, new THREE.PointsMaterial({
+      color: 0x8fd8ff, size: 0.075, transparent: true, opacity: 0.5,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    group.add(galaxy);
+
+    /* ---------- asteroid belt ---------- */
+    var beltCount = 520;
+    var beltPos = new Float32Array(beltCount * 3);
+    for (var bI = 0; bI < beltCount; bI++) {
+      var ba = Math.random() * Math.PI * 2;
+      var br = 11 + Math.random() * 4;
+      beltPos[bI * 3] = Math.cos(ba) * br;
+      beltPos[bI * 3 + 1] = (Math.random() - 0.5) * 1.4;
+      beltPos[bI * 3 + 2] = -27 + Math.sin(ba) * br * 0.6;
+    }
+    var beltGeo = new THREE.BufferGeometry();
+    beltGeo.setAttribute('position', new THREE.BufferAttribute(beltPos, 3));
+    var belt = new THREE.Points(beltGeo, new THREE.PointsMaterial({
+      color: 0x9fb7c9, size: 0.055, transparent: true, opacity: 0.55,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    group.add(belt);
 
     /* ---------- nebula sprites ---------- */
     function nebulaTexture(hex) {
@@ -171,34 +210,56 @@
       return new THREE.CanvasTexture(c);
     }
 
+    function labelTexture(text) {
+      var c = document.createElement('canvas'); c.width = 512; c.height = 64;
+      var g = c.getContext('2d');
+      g.font = '500 26px Consolas, monospace';
+      g.fillStyle = 'rgba(190, 255, 232, 0.9)';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(text, 256, 34);
+      var tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
     var PLANETS = [
-      { x: -18, y: 13, z: -20, r: 2.1, base: '#153e5c', mid: '#2e86c1', band: '#85c1e9', band2: '#1b4f72', cap: '#d6eaf8', glow: '#4fc3ff', ring: true, speed: 0.06, rocky: false, spot: true },
-      { x: 17, y: 9, z: -18, r: 1.35, base: '#5b1f18', mid: '#c0392b', band: '#e6b0aa', band2: '#7b241c', cap: '#f5cba7', glow: '#ff6b5b', ring: false, speed: 0.1, rocky: true },
-      { x: -17, y: -7, z: -16, r: 1.55, base: '#0b3c3a', mid: '#1abc9c', band: '#a3e4d7', band2: '#0e6251', cap: '#e8f8f5', glow: '#2ef2c0', ring: true, speed: 0.05, rocky: false },
-      { x: 16, y: -10, z: -14, r: 1.15, base: '#3b1d4e', mid: '#8e44ad', band: '#d7bde2', band2: '#4a235a', cap: '#f4ecf7', glow: '#c77dff', ring: false, speed: 0.14, rocky: true, moon: true },
-      { x: -15, y: -16, z: -13, r: 1.35, base: '#5c3a0a', mid: '#d68910', band: '#f8c471', band2: '#7e5109', cap: '#fdebd0', glow: '#ffb347', ring: true, speed: 0.08, rocky: false },
-      { x: 15, y: -21, z: -15, r: 1.7, base: '#0b3d2e', mid: '#27ae60', band: '#a9dfbf', band2: '#145a32', cap: '#eafaf1', glow: '#4dff9e', ring: false, speed: 0.045, rocky: false, moon: true }
+      { x: -21, y: 13, z: -24, r: 5.4, base: '#153e5c', mid: '#2e86c1', band: '#85c1e9', band2: '#1b4f72', cap: '#d6eaf8', glow: '#4fc3ff', ring: true, speed: 0.05, rocky: false, spot: true, label: 'AURELIA // 01' },
+      { x: 20, y: 9, z: -21, r: 3.6, base: '#5b1f18', mid: '#c0392b', band: '#e6b0aa', band2: '#7b241c', cap: '#f5cba7', glow: '#ff6b5b', ring: false, speed: 0.09, rocky: true, label: 'RUBRA // 02' },
+      { x: -19, y: -8, z: -18, r: 4.1, base: '#0b3c3a', mid: '#1abc9c', band: '#a3e4d7', band2: '#0e6251', cap: '#e8f8f5', glow: '#2ef2c0', ring: true, speed: 0.045, rocky: false, label: 'VERDIS // 03' },
+      { x: 18, y: -12, z: -16, r: 3.0, base: '#3b1d4e', mid: '#8e44ad', band: '#d7bde2', band2: '#4a235a', cap: '#f4ecf7', glow: '#c77dff', ring: false, speed: 0.12, rocky: true, moon: true, label: 'VIOLA // 04' },
+      { x: -17, y: -19, z: -15, r: 3.7, base: '#5c3a0a', mid: '#d68910', band: '#f8c471', band2: '#7e5109', cap: '#fdebd0', glow: '#ffb347', ring: true, speed: 0.07, rocky: false, label: 'AMBRA // 05' },
+      { x: 19, y: -25, z: -19, r: 4.6, base: '#0b3d2e', mid: '#27ae60', band: '#a9dfbf', band2: '#145a32', cap: '#eafaf1', glow: '#4dff9e', ring: false, speed: 0.04, rocky: false, moon: true, label: 'VIRIDIS // 06' },
+      { x: 28, y: 1, z: -36, r: 7.6, base: '#24123a', mid: '#6c3fa8', band: '#c9a7f5', band2: '#30144f', cap: '#efe3ff', glow: '#b26bff', ring: true, speed: 0.03, rocky: false, spot: true, label: 'NEBULA // 07' },
+      { x: -26, y: 25, z: -33, r: 3.0, base: '#0d2b33', mid: '#18a0b8', band: '#9fe8f5', band2: '#0c4c5c', cap: '#e7fbff', glow: '#21e6ff', ring: false, speed: 0.08, rocky: true, label: 'CYAN // 08' }
     ];
+
+    var isMobile = window.innerWidth < 700;
+    var POS = isMobile ? 0.42 : 1;
+    var POSY = isMobile ? 0.65 : 1;
+    var RS = isMobile ? 0.72 : 1;
+    var SCROLL_Y = isMobile ? 24 : 38;
 
     var planets = [];
     PLANETS.forEach(function (p) {
+      p.r *= RS; p.x *= POS; p.y *= POSY;
       var mat = new THREE.MeshStandardMaterial({
         map: planetTexture(p),
-        roughness: 0.92,
-        metalness: 0.06,
+        roughness: 0.9,
+        metalness: 0.08,
         emissive: new THREE.Color(p.glow),
-        emissiveIntensity: 0.07
+        emissiveIntensity: 0.09
       });
-      var mesh = new THREE.Mesh(new THREE.SphereGeometry(p.r, 64, 64), mat);
+      var seg = window.innerWidth < 700 ? 40 : 72;
+      var mesh = new THREE.Mesh(new THREE.SphereGeometry(p.r, seg, seg), mat);
       mesh.position.set(p.x, p.y, p.z);
       mesh.rotation.z = (Math.random() - 0.5) * 0.35;
       group.add(mesh);
 
       // atmosphere
       var atmo = new THREE.Mesh(
-        new THREE.SphereGeometry(p.r * 1.04, 48, 48),
+        new THREE.SphereGeometry(p.r * 1.035, 56, 56),
         new THREE.MeshBasicMaterial({
-          color: new THREE.Color(p.glow), transparent: true, opacity: 0.1,
+          color: new THREE.Color(p.glow), transparent: true, opacity: 0.12,
           side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false
         })
       );
@@ -206,22 +267,23 @@
 
       // glow sprite
       var glow = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: glowTexture(p.glow), transparent: true, opacity: 0.4,
+        map: glowTexture(p.glow), transparent: true, opacity: 0.5,
         blending: THREE.AdditiveBlending, depthWrite: false
       }));
-      glow.scale.set(p.r * 5.4, p.r * 5.4, 1);
+      glow.scale.set(p.r * 4.8, p.r * 4.8, 1);
       glow.position.copy(mesh.position);
       group.add(glow);
 
       // rings (3 thin tori)
+      var rings = [];
       if (p.ring) {
         for (var t = 0; t < 3; t++) {
-          var rad = p.r * (1.55 + t * 0.28);
+          var rad = p.r * (1.5 + t * 0.26);
           var ring = new THREE.Mesh(
-            new THREE.TorusGeometry(rad, p.r * 0.012 + 0.006, 6, 200),
+            new THREE.TorusGeometry(rad, p.r * 0.011 + 0.008, 6, 220),
             new THREE.MeshBasicMaterial({
               color: new THREE.Color(t === 1 ? p.band : p.glow),
-              transparent: true, opacity: t === 1 ? 0.5 : 0.3,
+              transparent: true, opacity: t === 1 ? 0.55 : 0.34,
               side: THREE.DoubleSide, depthWrite: false,
               blending: THREE.AdditiveBlending
             })
@@ -229,21 +291,31 @@
           ring.rotation.x = Math.PI / 2.15 + t * 0.02;
           ring.rotation.y = 0.12 * t;
           mesh.add(ring);
+          rings.push(ring);
         }
       }
+
+      // name label
+      var label = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: labelTexture(p.label), transparent: true, opacity: 0.36,
+        depthWrite: false, blending: THREE.AdditiveBlending
+      }));
+      label.scale.set(p.r * 2.4, p.r * 0.3, 1);
+      label.position.set(p.x, p.y + p.r * 1.12, p.z + 0.5);
+      group.add(label);
 
       // moon
       var moon = null;
       if (p.moon) {
         var moonMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(p.r * 0.16, 24, 24),
+          new THREE.SphereGeometry(p.r * 0.15, 24, 24),
           new THREE.MeshStandardMaterial({ color: 0xd8d8d8, roughness: 1 })
         );
-        moon = { mesh: moonMesh, radius: p.r * 2.3, speed: 0.5 + Math.random() * 0.5, phase: Math.random() * 6.28 };
+        moon = { mesh: moonMesh, radius: p.r * 2.2, speed: 0.45 + Math.random() * 0.5, phase: Math.random() * 6.28 };
         group.add(moonMesh);
       }
 
-      planets.push({ mesh: mesh, glow: glow, moon: moon, data: p });
+      planets.push({ mesh: mesh, glow: glow, moon: moon, rings: rings, label: label, data: p, pulse: Math.random() * 6.28 });
     });
 
     /* ---------- scroll & mouse ---------- */
@@ -265,7 +337,7 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.15 : 1.5));
     }
     window.addEventListener('resize', resize);
 
@@ -277,17 +349,42 @@
       var t = clock.elapsedTime;
 
       progress += (targetProgress - progress) * 0.06;
-      mouseX += (targetMX - mouseX) * 0.04;
-      mouseY += (targetMY - mouseY) * 0.04;
+      mouseX += (targetMX - mouseX) * 0.045;
+      mouseY += (targetMY - mouseY) * 0.045;
 
-      group.position.y = progress * 30;
-      group.rotation.y = mouseX * 0.035;
-      group.rotation.x = mouseY * 0.02;
+      group.position.y = progress * SCROLL_Y;
+      group.position.x = -mouseX * 1.4;
+      group.rotation.y = mouseX * 0.05;
+      group.rotation.x = mouseY * 0.028;
+
+      galaxy.rotation.z += dt * 0.018;
+      galaxy.rotation.x = Math.sin(t * 0.08) * 0.12;
+      belt.rotation.y += dt * 0.035;
+      belt.rotation.z = Math.sin(t * 0.12) * 0.05;
 
       planets.forEach(function (p) {
         p.mesh.rotation.y += p.data.speed * dt;
-        p.mesh.position.y = p.data.y + Math.sin(t * 0.25 + p.data.x) * 0.18;
-        if (p.glow) p.glow.position.copy(p.mesh.position);
+        p.mesh.rotation.z += p.data.speed * 0.07 * dt;
+        p.mesh.position.y = p.data.y + Math.sin(t * 0.28 + p.data.x) * 0.42;
+        p.mesh.position.x = p.data.x + Math.cos(t * 0.18 + p.data.y) * 0.3;
+        var pulse = 0.5 + Math.sin(t * 0.9 + p.pulse) * 0.14;
+        p.mesh.material.emissiveIntensity = 0.07 + pulse * 0.05;
+        if (p.glow) {
+          p.glow.position.copy(p.mesh.position);
+          p.glow.material.opacity = 0.34 + pulse * 0.22;
+          p.glow.scale.setScalar(p.data.r * (4.6 + pulse * 0.35));
+        }
+        if (p.label) {
+          p.label.position.set(
+            p.mesh.position.x,
+            p.mesh.position.y + p.data.r * 1.12,
+            p.mesh.position.z + 0.5
+          );
+          p.label.material.opacity = 0.3 + pulse * 0.18;
+        }
+        p.rings.forEach(function (ring, ri) {
+          ring.rotation.z += (0.015 + ri * 0.006) * dt;
+        });
         if (p.moon) {
           var a = t * p.moon.speed + p.moon.phase;
           p.moon.mesh.position.set(
@@ -298,8 +395,9 @@
         }
       });
 
-      camera.position.x += (mouseX * 0.6 - camera.position.x) * 0.03;
-      camera.position.y += (-mouseY * 0.4 - camera.position.y) * 0.03;
+      camera.position.x += (mouseX * 1.3 - camera.position.x) * 0.035;
+      camera.position.y += (-mouseY * 0.9 - camera.position.y) * 0.035;
+      camera.position.z = 21 + progress * 2.5;
       camera.lookAt(0, group.position.y * 0.0, 0);
 
       renderer.render(scene, camera);

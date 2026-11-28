@@ -80,10 +80,18 @@
 
 <!-- ================= BOOT ================= -->
 <div class="boot" id="boot" aria-hidden="true">
+  <div class="boot__cosmos" aria-hidden="true">
+    <div class="boot__planet"></div>
+    <div class="boot__orbit boot__orbit--1"></div>
+    <div class="boot__orbit boot__orbit--2"></div>
+    <div class="boot__orbit boot__orbit--3"></div>
+    <div class="boot__warp"></div>
+    <div class="boot__scan"></div>
+  </div>
   <div class="boot__inner">
     <div class="boot__brand">
       <span class="boot__logo">DROOG<span>.DIGITAL</span></span>
-      <span class="boot__ver">OS v4.2.6 / NIGHT BUILD</span>
+      <span class="boot__ver">OS v5.0 / DEEP SPACE BUILD</span>
     </div>
     <pre class="boot__log" id="bootLog"></pre>
     <div class="boot__bar"><i id="bootBar"></i></div>
@@ -103,11 +111,14 @@
 </div>
 
 <!-- ================= BG ================= -->
+<div id="cosmos" aria-hidden="true"></div>
+<div id="fxStars" aria-hidden="true"></div>
 <canvas id="matrix" aria-hidden="true"></canvas>
 <div id="three" class="three" aria-hidden="true"></div>
 <div class="bg-noise" aria-hidden="true"></div>
 <div class="bg-scan" aria-hidden="true"></div>
 <div class="bg-vignette" aria-hidden="true"></div>
+<div id="fxWarpFlash" aria-hidden="true"></div>
 
 <!-- ================= HEADER ================= -->
 <header class="hdr" id="hdr">
@@ -514,6 +525,7 @@
 <script defer src="js/sound.js"></script>
 <script defer src="js/fx.js"></script>
 <script defer src="js/planets.js"></script>
+<script defer src="js/space.js"></script>
 <script type="module" src="js/scene.js"></script>
 </body>
 </html>

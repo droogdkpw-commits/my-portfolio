@@ -33,24 +33,30 @@
   const bootBar = $('#bootBar');
   const bootPct = $('#bootPct');
   const BOOT_LINES = [
-    ['[boot] droog.os v4.2.6 — initializing', ''],
-    ['[ ok ] neural canvas ......... ready', 'ok'],
-    ['[ ok ] three.js core ......... linked', 'ok'],
-    ['[ ok ] gsap + scrolltrigger .. armed', 'ok'],
-    ['[ ok ] vanilla-tilt .......... mounted', 'ok'],
-    ['[ ok ] project archive ....... sync', 'ok'],
-    ['[ ok ] secure channel ........ 256-bit', 'ok'],
-    ['[ !! ] human detected ........ access granted', 'grant'],
+    ['[boot] droog.os v5.0 — deep space init', ''],
+    ['[ ok ] star map ............... 8 planets', 'ok'],
+    ['[ ok ] nebula field ........... rendered', 'ok'],
+    ['[ ok ] neural canvas .......... ready', 'ok'],
+    ['[ ok ] three.js core .......... linked', 'ok'],
+    ['[ ok ] gsap + scrolltrigger ... armed', 'ok'],
+    ['[ ok ] project archive ........ sync', 'ok'],
+    ['[ ok ] secure channel ......... 256-bit', 'ok'],
+    ['[ .. ] warp drive ............. charging', 'warn'],
+    ['[ !! ] entering orbit ......... access granted', 'grant'],
   ];
 
   function bootFinish() {
-    if (!boot || boot.classList.contains('boot--done')) return;
-    boot.classList.add('boot--done');
-    document.body.classList.remove('is-booting');
-    document.body.classList.add('is-ready');
-    $('.boot__hint') && ($('.boot__hint').textContent = '');
-    heroIntro();
-    if (HAS_ST) setTimeout(() => ScrollTrigger.refresh(), 300);
+    if (!boot || boot.classList.contains('boot--done') || boot.classList.contains('boot--warp')) return;
+    boot.classList.add('boot--warp');
+    setTimeout(() => {
+      boot.classList.add('boot--done');
+      document.body.classList.remove('is-booting');
+      document.body.classList.add('is-ready');
+      $('.boot__hint') && ($('.boot__hint').textContent = '');
+      heroIntro();
+      window.dispatchEvent(new CustomEvent('droog:ready'));
+      if (HAS_ST) setTimeout(() => ScrollTrigger.refresh(), 300);
+    }, 460);
   }
 
   function runBoot() {
