@@ -497,6 +497,30 @@
   </div>
 </section>
 
+<!-- ================= AUTO PROJECTS (GitHub) ================= -->
+<section class="gh-projects section" id="gh-projects">
+  <div class="section__head">
+    <span class="section__num">OS</span>
+    <h2 class="section__title glitch" data-text="ПРОЕКТЫ ИЗ GITHUB">ПРОЕКТЫ ИЗ GITHUB</h2>
+    <p class="section__lead">Автоматически обновляется скриптом из публичных репозиториев аккаунта droogdkpw-commits.</p>
+  </div>
+  <div class="gh-projects__grid">
+    <!-- AUTO_PROJECTS_START -->
+    <!-- AUTO_PROJECTS_END -->
+  </div>
+</section>
+<style>
+  .gh-projects__grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .gh-card { display:flex; flex-direction:column; gap:10px; padding:20px; border:1px solid rgba(0,255,157,.14); border-radius:14px;
+    background:linear-gradient(180deg, rgba(0,255,157,.05), rgba(10,10,16,.6)); text-decoration:none;
+    transition:transform .25s, border-color .25s; }
+  .gh-card:hover { transform:translateY(-4px); border-color:rgba(0,255,157,.45); }
+  .gh-card__lang { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#00e5ff; }
+  .gh-card__name { font-family:'Unbounded',sans-serif; font-size:16px; color:#e8f6ef; }
+  .gh-card__desc { color:#7f9a8e; font-size:13px; line-height:1.5; flex:1; }
+  .gh-card__meta { font-family:'JetBrains Mono',monospace; font-size:11px; color:#00ff9d; }
+</style>
+
 <!-- ================= FOOTER ================= -->
 <footer class="ftr">
   <div class="ftr__top">
