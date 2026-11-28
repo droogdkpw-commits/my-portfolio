@@ -413,6 +413,64 @@
       });
     });
 
+    /* ---------------- old large decorative planets (restored) ---------------- */
+    var DECOR = [
+      { x: -26, y: 12, z: -30, r: 5.4, base: '#153e5c', mid: '#2e86c1', band: '#85c1e9', band2: '#1b4f72', cap: '#d6eaf8', glow: '#4fc3ff', ring: true, speed: 0.05 },
+      { x: 24, y: 14, z: -32, r: 6.8, base: '#24123a', mid: '#6c3fa8', band: '#c9a7f5', band2: '#30144f', cap: '#efe3ff', glow: '#b26bff', ring: true, speed: 0.03, spot: true },
+      { x: -28, y: -14, z: -34, r: 4.8, base: '#0b3c3a', mid: '#1abc9c', band: '#a3e4d7', band2: '#0e6251', cap: '#e8f8f5', glow: '#2ef2c0', ring: true, speed: 0.045 },
+      { x: 25, y: -8, z: -30, r: 4.2, base: '#5b1f18', mid: '#c0392b', band: '#e6b0aa', band2: '#7b241c', cap: '#f5cba7', glow: '#ff6b5b', rocky: true, speed: 0.09 },
+      { x: -22, y: -24, z: -28, r: 4.6, base: '#5c3a0a', mid: '#d68910', band: '#f8c471', band2: '#7e5109', cap: '#fdebd0', glow: '#ffb347', ring: true, speed: 0.07 },
+      { x: 18, y: -20, z: -26, r: 5.6, base: '#0b3d2e', mid: '#27ae60', band: '#a9dfbf', band2: '#145a32', cap: '#eafaf1', glow: '#4dff9e', speed: 0.04 },
+      { x: 30, y: 2, z: -38, r: 4.0, base: '#0d2b33', mid: '#18a0b8', band: '#9fe8f5', band2: '#0c4c5c', cap: '#e7fbff', glow: '#21e6ff', rocky: true, speed: 0.08 },
+      { x: -30, y: 0, z: -36, r: 4.4, base: '#3b1d4e', mid: '#8e44ad', band: '#d7bde2', band2: '#4a235a', cap: '#f4ecf7', glow: '#c77dff', rocky: true, speed: 0.12 }
+    ];
+    var decorGroup = new THREE.Group();
+    scene.add(decorGroup);
+    var decorPlanets = [];
+    DECOR.forEach(function (p) {
+      var dg = new THREE.Group();
+      var dx = p.x * 1.25, dy = p.y * 1.15, dz = p.z - 8;
+      dg.position.set(dx, dy, dz);
+      decorGroup.add(dg);
+      var r = p.r * RS * 0.82;
+      var mat = new THREE.MeshStandardMaterial({
+        map: planetTexture(p), roughness: 0.9, metalness: 0.08,
+        emissive: new THREE.Color(p.glow), emissiveIntensity: 0.08,
+        transparent: true, opacity: 0.82
+      });
+      var mesh = new THREE.Mesh(new THREE.SphereGeometry(r, isMobile ? 36 : 56, isMobile ? 36 : 56), mat);
+      dg.add(mesh);
+      var glow = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: glowTexture(p.glow), transparent: true, opacity: 0.5,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      glow.scale.set(r * 4.6, r * 4.6, 1);
+      dg.add(glow);
+      var rings = [];
+      if (p.ring) {
+        for (var t = 0; t < 3; t++) {
+          var ring = new THREE.Mesh(
+            new THREE.TorusGeometry(r * (1.5 + t * 0.25), r * 0.012 + 0.01, 6, 180),
+            new THREE.MeshBasicMaterial({
+              color: new THREE.Color(t === 1 ? p.band : p.glow),
+              transparent: true, opacity: t === 1 ? 0.55 : 0.3,
+              side: THREE.DoubleSide, depthWrite: false,
+              blending: THREE.AdditiveBlending
+            })
+          );
+          ring.rotation.x = Math.PI / 2.15 + t * 0.02;
+          ring.rotation.y = 0.1 * t;
+          dg.add(ring);
+          rings.push(ring);
+        }
+      }
+      decorPlanets.push({
+        group: dg, mesh: mesh, glow: glow, rings: rings,
+        baseY: dy, baseX: dx, speed: p.speed || 0.05,
+        pulse: Math.random() * 6.28
+      });
+    });
+
     /* ---------------- asteroid belt ---------------- */
     var beltCount = 900;
     var beltPos = new Float32Array(beltCount * 3);
@@ -544,6 +602,22 @@
           );
         });
         if (p.label) p.label.material.opacity = 0.46 + pulse * 0.18;
+      });
+
+      decorGroup.position.z = progress * 11;
+      decorGroup.position.y = progress * 2.4;
+      decorGroup.rotation.y = -progress * 0.12 + mouseX * 0.02;
+      decorPlanets.forEach(function (p, i) {
+        p.mesh.rotation.y += p.speed * dt;
+        p.mesh.rotation.z += p.speed * 0.08 * dt;
+        p.group.position.y = p.baseY + Math.sin(t * 0.24 + i * 1.7) * 0.55;
+        p.group.position.x = p.baseX + Math.cos(t * 0.17 + i) * 0.4;
+        var dp = 0.5 + Math.sin(t * 0.8 + p.pulse) * 0.18;
+        p.glow.material.opacity = 0.32 + dp * 0.22;
+        p.glow.scale.setScalar(p.mesh.geometry.parameters.radius * (4.4 + dp * 0.4));
+        p.rings.forEach(function (ring, ri) {
+          ring.rotation.z += (0.012 + ri * 0.005) * dt;
+        });
       });
 
       cloudMeshes.forEach(function (c) { c.mesh.rotation.y += c.speed * dt; });
