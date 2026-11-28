@@ -11,7 +11,7 @@
 
   function init(THREE) {
     var isMobile = window.innerWidth < 700;
-    var POS = isMobile ? 0.38 : 1;
+    var POS = isMobile ? 0.36 : 0.78;
     var RS = isMobile ? 1.05 : 1.32;
 
     var canvas = document.createElement('canvas');
@@ -494,8 +494,8 @@
       scrollVel *= 0.92;
 
       // whole system approaches the viewer as you scroll
-      group.position.z = progress * 22;
-      group.position.y = progress * 2.2;
+      group.position.z = progress * (isMobile ? 14 : 30);
+      group.position.y = progress * 2.8;
       group.rotation.y = progress * 0.28 + mouseX * 0.035;
       group.rotation.x = mouseY * 0.02;
       group.rotation.z = progress * 0.05;
