@@ -675,10 +675,25 @@
         clearTimeout(to);
         sent = res.ok;
       } catch (err) { sent = false; }
+      if (!sent) {
+        try {
+          const fsRes = await fetch('https://formsubmit.co/ajax/taknadavlad@gmail.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(Object.assign({}, payload, {
+              _subject: 'Заявка с портфолио — ' + (data.name || ''),
+              _template: 'table',
+              _captcha: 'false',
+            })),
+          });
+          const fsJson = await fsRes.json();
+          sent = fsJson && (fsJson.success === true || fsJson.success === 'true');
+        } catch (err) { sent = false; }
+      }
       if (ok) {
         ok.textContent = sent
           ? 'ЗАЯВКА ПРИНЯТА. СВЯЖУСЬ В БЛИЖАЙШЕЕ ВРЕМЯ.'
-          : 'TELEGRAM-БОТ ОФЛАЙН — ОТКРЫВАЮ ПИСЬМО НА EMAIL.';
+          : 'НЕ УДАЛОСЬ ОТПРАВИТЬ АВТОМАТИЧЕСКИ — ОТКРЫВАЮ ПИСЬМО НА EMAIL.';
         ok.classList.add('is-on');
       }
       if (!sent) {

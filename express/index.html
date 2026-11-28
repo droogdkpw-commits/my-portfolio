@@ -313,7 +313,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;margin-top:20px}
       var res=await fetch('http://127.0.0.1:8081/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctrl.signal});
       clearTimeout(to); sent=res.ok;
     }catch(err){sent=false}
-    ok.textContent=sent?'ЗАЯВКА ПРИНЯТА. СВЯЖУСЬ В ТЕЧЕНИЕ 15 МИНУТ.':'ОТКРЫВАЮ ПИСЬМО НА EMAIL — ОТПРАВЬТЕ ЕГО, И Я ОТВЕЧУ.';
+    if(!sent){
+      try{
+        var fsRes=await fetch('https://formsubmit.co/ajax/taknadavlad@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({},data,{_subject:'Сайт за 1 час — заявка',_template:'table',_captcha:'false',source:location.href}))});
+        var fsJson=await fsRes.json();
+        sent=!!(fsJson&&(fsJson.success===true||fsJson.success==='true'));
+      }catch(err2){sent=false}
+    }
+    ok.textContent=sent?'ЗАЯВКА ПРИНЯТА. СВЯЖУСЬ В ТЕЧЕНИЕ 15 МИНУТ.':'НЕ УДАЛОСЬ ОТПРАВИТЬ — ОТКРЫВАЮ ПИСЬМО НА EMAIL.';
     ok.classList.add('is-on');
     if(!sent){
       var body=encodeURIComponent('Имя: '+data.name+'\nКонтакт: '+data.contact+'\nНиша: '+data.niche+'\nФормат: '+data.budget+'\nЗадача: '+(data.message||'')+'\nИсточник: express');
