@@ -11,8 +11,6 @@
   }
 
   ready(function () {
-    var scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-
     /* ---------- solar HUD ---------- */
     var hud = document.createElement('div');
     hud.id = 'solarHud';
@@ -34,6 +32,7 @@
     ];
 
     function onScroll() {
+      var scrollMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       var p = Math.min(1, Math.max(0, window.scrollY / scrollMax));
       if (dist) dist.textContent = (p * 4.2).toFixed(2) + ' AU';
       if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
@@ -60,6 +59,25 @@
     warp.id = 'fxWarpLines';
     warp.setAttribute('aria-hidden', 'true');
     document.body.appendChild(warp);
+
+    /* ---------- global scan sweep ---------- */
+    if (!reduced) {
+      var scan = document.createElement('div');
+      scan.id = 'fxGlobalScan';
+      scan.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(scan);
+    }
+
+    /* ---------- hero glitch loop ---------- */
+    if (!reduced) {
+      var heroTitle = document.querySelector('.hero__title');
+      if (heroTitle) {
+        setInterval(function () {
+          heroTitle.classList.add('is-glitch');
+          setTimeout(function () { heroTitle.classList.remove('is-glitch'); }, 520);
+        }, 12500);
+      }
+    }
 
     /* ---------- logo glitch ---------- */
     var logo = document.querySelector('.hdr__logo');

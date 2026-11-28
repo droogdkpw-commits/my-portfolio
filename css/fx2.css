@@ -48,6 +48,30 @@ body.is-ready #planets { animation: fxPlanetsIn 2.2s ease both; }
 }
 @keyframes fxWarpLinesSpin { to { transform: rotate(360deg); } }
 
+/* ---------- global scan sweep ---------- */
+#fxGlobalScan {
+  position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+}
+#fxGlobalScan::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 34vh; top: -40vh;
+  background: linear-gradient(180deg, transparent, rgba(0, 255, 157, 0.035) 40%, rgba(0, 255, 157, 0.09) 50%, rgba(33, 230, 255, 0.035) 60%, transparent);
+  animation: fxScanSweep 9s linear infinite;
+}
+@keyframes fxScanSweep {
+  0% { transform: translateY(0); opacity: 0; }
+  8% { opacity: 1; }
+  55% { opacity: 0.8; }
+  100% { transform: translateY(170vh); opacity: 0; }
+}
+.hero__title.is-glitch { animation: fxHeroGlitch 0.52s steps(2) 1; }
+@keyframes fxHeroGlitch {
+  0% { transform: translate(0); filter: none; }
+  18% { transform: translate(-3px, 1px) skewX(-0.6deg); filter: hue-rotate(20deg); }
+  36% { transform: translate(3px, -1px) skewX(0.6deg); filter: hue-rotate(-18deg); }
+  54% { transform: translate(-1px, 0); filter: none; }
+  100% { transform: translate(0); filter: none; }
+}
+
 /* ---------- logo glitch + solar pulse ---------- */
 .hdr__logo.is-glitch .hdr__name { animation: fxLogoGlitch 0.42s steps(2) 1; }
 @keyframes fxLogoGlitch {

@@ -20,7 +20,7 @@
     document.body.appendChild(canvas);
 
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.15 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.1 : 1.4));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x000000, 0);
 
@@ -314,7 +314,7 @@
       }
       var orbitGeo = new THREE.BufferGeometry().setFromPoints(pts);
       var orbitMat = new THREE.LineBasicMaterial({
-        color: 0x9fffe4, transparent: true, opacity: 0.22,
+        color: 0x66ffcc, transparent: true, opacity: 0.32,
         blending: THREE.AdditiveBlending, depthWrite: false
       });
       solar.add(new THREE.LineLoop(orbitGeo, orbitMat));
@@ -324,7 +324,7 @@
         map: planetTexture(p), roughness: 0.9, metalness: 0.07,
         emissive: new THREE.Color(p.glow), emissiveIntensity: 0.06
       });
-      var mesh = new THREE.Mesh(new THREE.SphereGeometry(r, isMobile ? 40 : 72, isMobile ? 40 : 72), mat);
+      var mesh = new THREE.Mesh(new THREE.SphereGeometry(r, isMobile ? 36 : 60, isMobile ? 36 : 60), mat);
       orbit.add(mesh);
       mesh.rotation.z = (Math.random() - 0.5) * 0.3;
 
@@ -397,10 +397,10 @@
       var label = null;
       if (!isMobile) {
         label = new THREE.Sprite(new THREE.SpriteMaterial({
-          map: labelTexture(p.name), transparent: true, opacity: 0.46,
+          map: labelTexture(p.name), transparent: true, opacity: 0.6,
           depthWrite: false, blending: THREE.AdditiveBlending
         }));
-        label.scale.set(r * 3.2, r * 0.4, 1);
+        label.scale.set(r * 3.8, r * 0.48, 1);
         label.position.set(0, r * 2.1, 0);
         mesh.add(label);
       }
@@ -530,7 +530,7 @@
         p.mesh.material.emissiveIntensity = 0.05 + pulse * 0.05;
         p.glow.material.opacity = 0.3 + pulse * 0.2;
         p.glow.scale.setScalar(p.r * (4.3 + pulse * 0.4));
-        p.orbitMat.opacity = 0.18 + progress * 0.1 + Math.sin(t * 0.8 + p.pulse) * 0.025;
+        p.orbitMat.opacity = 0.28 + progress * 0.12 + Math.sin(t * 0.8 + p.pulse) * 0.03;
 
         p.rings.forEach(function (ring, ri) {
           ring.rotation.z += (0.02 + ri * 0.006) * dt;
@@ -543,7 +543,7 @@
             Math.sin(ma) * m.radius * 0.6
           );
         });
-        if (p.label) p.label.material.opacity = 0.34 + pulse * 0.16;
+        if (p.label) p.label.material.opacity = 0.46 + pulse * 0.18;
       });
 
       cloudMeshes.forEach(function (c) { c.mesh.rotation.y += c.speed * dt; });

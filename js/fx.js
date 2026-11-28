@@ -232,7 +232,7 @@
           '<span class="fx-stack__tag">' + it[2] + '</span></article>';
       }).join('') +
       '</div></div>' +
-      '<div class="fx-stack__hint"><i></i> скролл вниз — лента едет влево</div>' +
+      '<div class="fx-stack__hint"><i></i> тяните ленту влево / вправо</div>' +
       '</div>';
     contact.parentNode.insertBefore(section, contact);
 
@@ -242,26 +242,36 @@
     if (!HAS_ST || REDUCED) return;
     var track = $('.fx-stack__track', section);
     if (!track) return;
-    var mm = window.gsap.matchMedia();
-    mm.add('(min-width: 981px)', function () {
-      var distance = function () { return Math.max(0, track.scrollWidth - window.innerWidth + 60); };
-      var tween = window.gsap.to(track, { x: function () { return -distance(); }, ease: 'none' });
-      window.ScrollTrigger.create({
-        trigger: section,
-        start: 'top top',
-        end: function () { return '+=' + distance(); },
-        pin: true,
-        scrub: 0.8,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        animation: tween
-      });
+    var viewport = $('.fx-stack__viewport', section);
+
+    // stable reveal (no pinning — avoids ScrollTrigger/layout jumps)
+    if (HAS_GSAP) {
       window.gsap.from($$('.fx-stack__card', section), {
         y: 46, opacity: 0, duration: 0.7, stagger: 0.06, ease: 'power2.out',
-        scrollTrigger: { trigger: section, start: 'top 80%', once: true }
+        scrollTrigger: { trigger: section, start: 'top 82%', once: true }
       });
-    });
-    window.addEventListener('resize', function () { window.ScrollTrigger.refresh(); });
+    }
+
+    // drag-to-scroll the horizontal rail
+    if (viewport) {
+      var down = false, startX = 0, startLeft = 0;
+      viewport.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        down = true; startX = e.clientX; startLeft = viewport.scrollLeft;
+        viewport.classList.add('is-dragging');
+        viewport.setPointerCapture(e.pointerId);
+      });
+      viewport.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        viewport.scrollLeft = startLeft - (e.clientX - startX);
+      });
+      viewport.addEventListener('pointerup', function () {
+        down = false; viewport.classList.remove('is-dragging');
+      });
+      viewport.addEventListener('pointercancel', function () {
+        down = false; viewport.classList.remove('is-dragging');
+      });
+    }
   }
 
   /* ---------------------------------------------------------
