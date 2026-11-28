@@ -10,6 +10,56 @@
   mix-blend-mode: screen;
 }
 body.is-ready #planets { animation: fxPlanetsIn 2.2s ease both; }
+.three { opacity: 0.18 !important; }
+
+/* ---------- solar HUD ---------- */
+#solarHud {
+  position: fixed; left: 24px; bottom: 74px; z-index: 6;
+  width: 216px; padding: 12px 14px 11px;
+  background: linear-gradient(160deg, rgba(5, 12, 14, 0.82), rgba(2, 4, 8, 0.66));
+  border: 1px solid rgba(0, 255, 157, 0.16); border-left: 2px solid var(--green);
+  backdrop-filter: blur(10px); pointer-events: none;
+  font-family: var(--mono); color: var(--muted);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+.shud__tag { display: block; font-size: 7px; letter-spacing: 0.18em; color: var(--green); opacity: 0.8; }
+.shud__planet {
+  display: block; margin: 7px 0 9px; font-family: var(--display);
+  font-size: 17px; font-weight: 600; letter-spacing: 0.05em; color: var(--ink);
+  text-shadow: 0 0 18px rgba(0, 255, 157, 0.35);
+}
+.shud__row { display: flex; justify-content: space-between; align-items: center; font-size: 8px; letter-spacing: 0.12em; padding: 3px 0; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.shud__row i { font-style: normal; color: var(--cyan); }
+.shud__bar { height: 2px; margin: 9px 0 7px; background: rgba(0, 255, 157, 0.12); overflow: hidden; }
+.shud__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--cyan)); box-shadow: 0 0 10px rgba(0, 255, 157, 0.7); transition: width 0.2s linear; }
+.shud__hint { display: block; font-size: 7px; letter-spacing: 0.16em; color: var(--dim); animation: blink 2.2s steps(2) infinite; }
+
+/* ---------- warp lines on fast scroll ---------- */
+#fxWarpLines {
+  position: fixed; inset: -25%; z-index: 2; pointer-events: none; opacity: 0;
+  background: repeating-conic-gradient(from 0deg,
+    rgba(180, 255, 240, 0.20) 0deg 0.45deg,
+    rgba(0, 255, 157, 0.08) 0.45deg 0.9deg,
+    transparent 0.9deg 7deg);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 20%, #000 52%, transparent 82%);
+  mask-image: radial-gradient(circle, transparent 0 20%, #000 52%, transparent 82%);
+  mix-blend-mode: screen; transition: opacity 0.25s ease, transform 0.25s ease;
+  animation: fxWarpLinesSpin 11s linear infinite;
+}
+@keyframes fxWarpLinesSpin { to { transform: rotate(360deg); } }
+
+/* ---------- logo glitch + solar pulse ---------- */
+.hdr__logo.is-glitch .hdr__name { animation: fxLogoGlitch 0.42s steps(2) 1; }
+@keyframes fxLogoGlitch {
+  0% { transform: translate(0); text-shadow: none; }
+  20% { transform: translate(-2px, 1px); text-shadow: 2px 0 var(--cyan), -2px 0 var(--green); }
+  40% { transform: translate(2px, -1px); text-shadow: -3px 0 var(--cyan), 3px 0 var(--green); }
+  60% { transform: translate(-1px, 0); text-shadow: 2px 0 var(--green); }
+  100% { transform: translate(0); text-shadow: none; }
+}
+#planets { transition: filter 0.7s ease; }
+body.fx-solar-pulse #planets { filter: saturate(1.35) brightness(1.16) contrast(1.04); }
+body.fx-solar-pulse .hero__title { text-shadow: 0 0 34px rgba(0, 255, 157, 0.18); }
 
 /* ---------- cosmic backdrop ---------- */
 #cosmos {
@@ -424,6 +474,8 @@ body.fx-glitch { animation: fxPageGlitch 0.5s steps(2) 3; }
   .fx-term { padding: 0; }
   .fx-term__win { height: 100vh; border: 0; }
   #planets { opacity: 0.46; }
+  #solarHud { display: none; }
+  #fxWarpLines { display: none; }
   #cosmos::before { filter: blur(38px); }
   #fxStars .fx-shoot { display: none; }
   .boot__planet { width: 135vw; right: -58%; opacity: 0.8; }
