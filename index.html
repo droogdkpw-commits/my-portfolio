@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030305">
+<meta name="description" content="DROOG.DIGITAL — проектирую сайты и цифровые системы для бизнеса. Живая витрина проектов, дизайн, разработка, запуск за 7 дней.">
+<title>DROOG.DIGITAL — цифровая мастерская</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23030305'/%3E%3Cpath d='M14 18h16c12 0 20 6 20 14s-8 14-20 14H14V18zm10 8v12h6c6 0 10-2 10-6s-4-6-10-6h-6z' fill='%2300ff9d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Unbounded:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body class="is-booting">
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- ================= BOOT ================= -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot__inner">
+    <div class="boot__brand">
+      <span class="boot__logo">DROOG<span>.DIGITAL</span></span>
+      <span class="boot__ver">OS v4.2.6 / NIGHT BUILD</span>
+    </div>
+    <pre class="boot__log" id="bootLog"></pre>
+    <div class="boot__bar"><i id="bootBar"></i></div>
+    <div class="boot__foot">
+      <span id="bootPct">0%</span>
+      <span class="boot__hint">нажмите, чтобы пропустить</span>
+    </div>
+  </div>
+  <div class="boot__grid"></div>
+</div>
+
+<!-- ================= CURSOR ================= -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span></span></div>
+  <div class="cursor__dot"></div>
+  <div class="cursor__label" id="cursorLabel">VIEW</div>
+</div>
+
+<!-- ================= BG ================= -->
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div id="three" class="three" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+<div class="bg-scan" aria-hidden="true"></div>
+<div class="bg-vignette" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr" id="hdr">
+  <a class="hdr__logo" href="#top" data-cursor="TOP">
+    <span class="hdr__mark">◈</span>
+    <span class="hdr__name">DROOG<em>.DIGITAL</em></span>
+  </a>
+  <nav class="hdr__nav" aria-label="Основная навигация">
+    <a href="#radar" data-cursor="01">Радар</a>
+    <a href="#reel" data-cursor="02">Витрина</a>
+    <a href="#archive" data-cursor="03">Архив</a>
+    <a href="#process" data-cursor="04">Процесс</a>
+    <a href="#contact" data-cursor="05">Связь</a>
+  </nav>
+  <div class="hdr__meta">
+    <span class="hdr__clock" id="clock">00:00:00 MSK</span>
+    <span class="hdr__status"><i></i>ONLINE</span>
+    <button class="hdr__burger" id="burger" aria-label="Меню"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ================= MOBILE MENU ================= -->
+<div class="mnav" id="mnav">
+  <a href="#radar"><b>01</b> Радар</a>
+  <a href="#reel"><b>02</b> Витрина</a>
+  <a href="#archive"><b>03</b> Архив</a>
+  <a href="#process"><b>04</b> Процесс</a>
+  <a href="#contact"><b>05</b> Связь</a>
+  <div class="mnav__foot">taknadavlad@gmail.com</div>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero__grid">
+    <div class="hero__left">
+      <div class="kicker reveal" data-reveal>
+        <span class="kicker__dot"></span> ЦИФРОВАЯ МАСТЕРСКАЯ / МОСКВА / 24-7
+      </div>
+      <h1 class="hero__title">
+        <span class="glitch" data-text="ПРОЕКТИРУЮ">ПРОЕКТИРУЮ</span>
+        <span class="hero__title-row">
+          <span class="glitch alt" data-text="ЦИФРОВЫЕ">ЦИФРОВЫЕ</span>
+          <span class="hero__slash">/</span>
+        </span>
+        <span class="hero__title-row">
+          <span class="glitch" data-text="СИСТЕМЫ">СИСТЕМЫ</span><span class="hero__dot">.</span>
+        </span>
+      </h1>
+      <p class="hero__sub reveal" data-reveal>
+        Сайты, которые выглядят дорого и продают по-настоящему.
+        Стратегия, дизайн, код и запуск — в одних руках. Без агентской бюрократии.
+      </p>
+      <div class="hero__actions reveal" data-reveal>
+        <a class="btn btn--solid" href="#reel" data-cursor="PLAY">
+          <span>Смотреть витрину</span><i>▶</i>
+        </a>
+        <a class="btn btn--ghost" href="#contact" data-cursor="SEND">
+          <span>Заказать сайт</span><i>↗</i>
+        </a>
+      </div>
+      <div class="hero__stats reveal" data-reveal>
+        <div class="stat">
+          <b data-count="40">0</b><span>живых макетов</span>
+        </div>
+        <div class="stat">
+          <b data-count="6">0</b><span>ниш бизнеса</span>
+        </div>
+        <div class="stat">
+          <b data-count="7">0</b><span>дней до запуска</span>
+        </div>
+        <div class="stat stat--wide">
+          <b class="stat__inf">∞</b><span>правок в рамках спринта</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__right">
+      <div class="orb-frame" data-parallax="0.18">
+        <div class="orb-frame__corner tl"></div>
+        <div class="orb-frame__corner tr"></div>
+        <div class="orb-frame__corner bl"></div>
+        <div class="orb-frame__corner br"></div>
+        <div class="orb-frame__hud">
+          <span>POLY//CORE</span><span id="orbFps">60 FPS</span>
+        </div>
+        <div class="orb-hint">двигайте курсором</div>
+      </div>
+      <div class="hero__badge">
+        <span>30+</span>
+        <small>проектов<br>в архиве</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>WEB DESIGN</span><i>◆</i><span>DEVELOPMENT</span><i>◆</i><span>MOTION</span><i>◆</i><span>INTEGRATION</span><i>◆</i><span>LAUNCH</span><i>◆</i>
+      <span>WEB DESIGN</span><i>◆</i><span>DEVELOPMENT</span><i>◆</i><span>MOTION</span><i>◆</i><span>INTEGRATION</span><i>◆</i><span>LAUNCH</span><i>◆</i>
+    </div>
+  </div>
+
+  <div class="hero__scroll">
+    <span>SCROLL</span><i></i>
+  </div>
+</section>
+
+<!-- ================= RADAR ================= -->
+<section class="radar section" id="radar">
+  <div class="section__head">
+    <span class="section__num">01</span>
+    <h2 class="section__title glitch" data-text="РАДАР КОМПЕТЕНЦИЙ">РАДАР КОМПЕТЕНЦИЙ</h2>
+    <p class="section__lead">Полный цикл: от первого созвона до аналитики после запуска. Ниже — сектора, в которых я работаю каждый день.</p>
+  </div>
+
+  <div class="radar__body">
+    <div class="radar__scope" id="radarScope">
+      <div class="radar__rings">
+        <i class="ring ring--1"></i>
+        <i class="ring ring--2"></i>
+        <i class="ring ring--3"></i>
+        <i class="ring ring--4"></i>
+        <i class="radar__sweep"></i>
+        <i class="radar__cross v"></i>
+        <i class="radar__cross h"></i>
+        <span class="radar__blip b1"></span>
+        <span class="radar__blip b2"></span>
+        <span class="radar__blip b3"></span>
+        <span class="radar__blip b4"></span>
+        <span class="radar__blip b5"></span>
+        <div class="radar__center">DROOG<small>CORE</small></div>
+      </div>
+      <div class="radar__legend">
+        <span><i style="--c:#00ff9d"></i>DESIGN</span>
+        <span><i style="--c:#21e6ff"></i>CODE</span>
+        <span><i style="--c:#b46bff"></i>GROWTH</span>
+      </div>
+    </div>
+
+    <div class="skills" id="skills">
+      <div class="skill" data-skill="96">
+        <div class="skill__top"><b>UI/UX &amp; арт-дирекшн</b><span>96</span></div>
+        <div class="skill__bar"><i></i></div>
+        <p>Айдентика, сетки, типографика, прототипы, дизайн-системы.</p>
+      </div>
+      <div class="skill" data-skill="94">
+        <div class="skill__top"><b>Frontend / GSAP / WebGL</b><span>94</span></div>
+        <div class="skill__bar"><i></i></div>
+        <p>Анимации, скролл-сценарии, Three.js, 60 FPS на любом железе.</p>
+      </div>
+      <div class="skill" data-skill="90">
+        <div class="skill__top"><b>Конверсия &amp; смыслы</b><span>90</span></div>
+        <div class="skill__bar"><i></i></div>
+        <p>Офферы, структура, калькуляторы, формы, аналитика заявок.</p>
+      </div>
+      <div class="skill" data-skill="92">
+        <div class="skill__top"><b>Интеграции</b><span>92</span></div>
+        <div class="skill__bar"><i></i></div>
+        <p>Telegram-боты, CRM, оплата, домены, хостинг, автоматизация.</p>
+      </div>
+      <div class="skill" data-skill="88">
+        <div class="skill__top"><b>Скорость &amp; SEO-база</b><span>88</span></div>
+        <div class="skill__bar"><i></i></div>
+        <p>Core Web Vitals, семантика, микроразметка, чистый код.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REEL ================= -->
+<section class="reel section" id="reel">
+  <div class="section__head">
+    <span class="section__num">02</span>
+    <h2 class="section__title glitch" data-text="ЖИВАЯ ВИТРИНА">ЖИВАЯ ВИТРИНА</h2>
+    <p class="section__lead">Не скриншоты. Настоящие интерфейсы в эфире: плеер листает проекты вверх-вниз, как видеопрезентацию.</p>
+  </div>
+
+  <div class="reel__layout">
+    <div class="reel__monitor-wrap" data-parallax="0.06">
+      <div class="monitor" id="monitor">
+        <div class="monitor__top">
+          <div class="monitor__dots"><i></i><i></i><i></i></div>
+          <div class="monitor__addr" id="monitorAddr">droogdkpw-commits.github.io/demo-sites-2026/</div>
+          <div class="monitor__rec"><i></i>LIVE</div>
+        </div>
+        <div class="monitor__screen">
+          <div class="monitor__loader" id="monitorLoader">
+            <div class="spinner"></div>
+            <span>УСТАНОВКА СОЕДИНЕНИЯ…</span>
+          </div>
+          <iframe id="monitorFrame" title="Живое превью проекта" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <div class="monitor__scan" aria-hidden="true"></div>
+          <div class="monitor__osd" aria-hidden="true">
+            <span>REC ●</span><span id="osdTime">00:00:00:00</span><span>1920×1080</span>
+          </div>
+          <div class="monitor__overlay" id="monitorOverlay">
+            <b id="monitorTitle">—</b>
+            <span id="monitorMeta">—</span>
+          </div>
+        </div>
+        <div class="monitor__controls">
+          <div class="monitor__btns">
+            <button id="btnPrev" aria-label="Предыдущий проект" data-cursor="UP">▲</button>
+            <button id="btnPlay" aria-label="Пауза" data-cursor="PLAY/PAUSE">❚❚</button>
+            <button id="btnNext" aria-label="Следующий проект" data-cursor="DOWN">▼</button>
+          </div>
+          <div class="monitor__progress" id="progress" aria-hidden="true"></div>
+          <div class="monitor__tools">
+            <span class="monitor__count" id="monitorCount">01 / 20</span>
+            <a id="monitorOpen" class="monitor__open" href="#" target="_blank" rel="noopener" data-cursor="OPEN">ОТКРЫТЬ ↗</a>
+            <button id="btnExpand" aria-label="Развернуть" data-cursor="FULL">⛶</button>
+          </div>
+        </div>
+      </div>
+      <div class="reel__note"><i></i>Нажмите ▲ / ▼ или используйте стрелки клавиатуры</div>
+    </div>
+
+    <aside class="reel__side">
+      <div class="reel__side-head">
+        <span>ОЧЕРЕДЬ ЭФИРА</span>
+        <span id="reelStatus">AUTO</span>
+      </div>
+      <div class="reel__list" id="reelList"></div>
+      <div class="reel__side-foot">
+        <span>40+ проектов</span>
+        <a href="#archive" data-cursor="ALL">Весь архив →</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= ARCHIVE ================= -->
+<section class="archive section" id="archive">
+  <div class="section__head">
+    <span class="section__num">03</span>
+    <h2 class="section__title glitch" data-text="АРХИВ ПРОЕКТОВ">АРХИВ ПРОЕКТОВ</h2>
+    <p class="section__lead">Живая сетка: подтягивается из GitHub автоматически. Фильтруйте по нише и открывайте превью в плеере.</p>
+  </div>
+
+  <div class="archive__bar">
+    <div class="filters" id="filters"></div>
+    <div class="archive__tools">
+      <label class="search">
+        <span>⌕</span>
+        <input id="search" type="search" placeholder="Поиск по названию…" autocomplete="off">
+      </label>
+      <span class="sync" id="syncBadge"><i></i>SYNC: STATIC</span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="grid__empty" id="gridEmpty">Ничего не найдено. Попробуйте другой фильтр.</div>
+
+  <div class="archive__more">
+    <button class="btn btn--ghost" id="btnMore"><span>Показать ещё</span><i>+</i></button>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process section" id="process">
+  <div class="section__head">
+    <span class="section__num">04</span>
+    <h2 class="section__title glitch" data-text="ПРОЦЕСС">ПРОЦЕСС</h2>
+    <p class="section__lead">Четыре шага. Ноль сюрпризов. Вы всегда видите, на каком этапе проект и что будет дальше.</p>
+  </div>
+
+  <div class="process__grid">
+    <div class="step" data-step>
+      <span class="step__num">01</span>
+      <div class="step__line"></div>
+      <h3>Бриф &amp; смыслы</h3>
+      <p>30 минут разговора, анализ конкурентов, оффер и структура. На выходе — карта сайта и прототип первого экрана.</p>
+      <span class="step__time">1–2 дня</span>
+    </div>
+    <div class="step" data-step>
+      <span class="step__num">02</span>
+      <div class="step__line"></div>
+      <h3>Дизайн-концепт</h3>
+      <p>Визуальный язык под нишу: цвет, типографика, движение. Показываю живой первый экран, а не «картинку».</p>
+      <span class="step__time">2–3 дня</span>
+    </div>
+    <div class="step" data-step>
+      <span class="step__num">03</span>
+      <div class="step__line"></div>
+      <h3>Разработка</h3>
+      <p>Чистый код, GSAP-анимации, адаптив, формы, калькулятор, интеграция заявок в Telegram.</p>
+      <span class="step__time">3–5 дней</span>
+    </div>
+    <div class="step" data-step>
+      <span class="step__num">04</span>
+      <div class="step__line"></div>
+      <h3>Запуск &amp; поддержка</h3>
+      <p>Домен, хостинг, скорость, аналитика. Остаюсь на связи после запуска — правки и развитие.</p>
+      <span class="step__time">1 день + 30 дней</span>
+    </div>
+  </div>
+
+  <div class="process__cta">
+    <div>
+      <b>Нужен сайт к конкретной дате?</b>
+      <span>Скажите срок — соберу план и уложусь.</span>
+    </div>
+    <a href="#contact" class="btn btn--solid" data-cursor="GO"><span>Обсудить проект</span><i>→</i></a>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact section" id="contact">
+  <div class="contact__bg" aria-hidden="true">DROOG</div>
+  <div class="contact__wrap">
+    <div class="contact__left">
+      <span class="section__num">05</span>
+      <h2 class="contact__title glitch" data-text="ЗАПУСТИМ ВАШ САЙТ">ЗАПУСТИМ<br>ВАШ САЙТ</h2>
+      <p>Оставьте контакт — отпишусь в течение дня, покажу 2–3 релевантных макета и назову точную стоимость. Без навязчивых звонков.</p>
+      <div class="contact__direct">
+        <a href="mailto:taknadavlad@gmail.com" data-cursor="MAIL"><span>EMAIL</span><b>taknadavlad@gmail.com</b></a>
+        <div><span>ЛОКАЦИЯ</span><b>Москва / удалённо</b></div>
+        <div><span>ГРАФИК</span><b>Пн–Сб / 10:00–22:00 MSK</b></div>
+      </div>
+    </div>
+
+    <form class="form" id="leadForm" novalidate>
+      <div class="form__row">
+        <label class="field">
+          <span>Как вас зовут *</span>
+          <input name="name" required autocomplete="name" placeholder="Иван">
+        </label>
+        <label class="field">
+          <span>Телефон / Telegram *</span>
+          <input name="contact" required autocomplete="tel" placeholder="+7 999 000-00-00">
+        </label>
+      </div>
+      <div class="form__row">
+        <label class="field">
+          <span>Ниша</span>
+          <select name="niche">
+            <option>Строительство и ремонт</option>
+            <option>Автосервис / детейлинг</option>
+            <option>Стоматология / медицина</option>
+            <option>Производство мебели</option>
+            <option>Логистика / грузоперевозки</option>
+            <option>B2B-услуги</option>
+            <option>Другое</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Бюджет</span>
+          <select name="budget">
+            <option>до 20 000 ₽</option>
+            <option>20 000 – 40 000 ₽</option>
+            <option>40 000 – 80 000 ₽</option>
+            <option>80 000 ₽+</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span>Задача</span>
+        <textarea name="message" rows="3" placeholder="Например: нужен сайт для стоматологии с записью и ценами"></textarea>
+      </label>
+      <label class="check">
+        <input type="checkbox" name="consent" required>
+        <span>Согласен на обработку данных и получение ответа</span>
+      </label>
+      <button class="btn btn--solid form__submit" type="submit" data-cursor="SEND">
+        <span>Отправить заявку</span><i>↗</i>
+      </button>
+      <p class="form__note">Заявка уходит напрямую в Telegram. Если бот офлайн — откроется письмо на email.</p>
+      <div class="form__ok" id="formOk">ЗАЯВКА ПРИНЯТА. СВЯЖУСЬ В БЛИЖАЙШЕЕ ВРЕМЯ.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ftr">
+  <div class="ftr__top">
+    <a class="ftr__logo" href="#top">DROOG<em>.DIGITAL</em></a>
+    <div class="ftr__cols">
+      <div><span>НАВИГАЦИЯ</span><a href="#radar">Радар</a><a href="#reel">Витрина</a><a href="#archive">Архив</a><a href="#process">Процесс</a></div>
+      <div><span>СВЯЗЬ</span><a href="mailto:taknadavlad@gmail.com">Email</a><a href="#contact">Форма заявки</a></div>
+      <div><span>СТЕК</span><a href="https://gsap.com" target="_blank" rel="noopener">GSAP</a><a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a><a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></div>
+    </div>
+  </div>
+  <div class="ftr__bottom">
+    <span>© 2026 DROOG.DIGITAL — СДЕЛАНО ВРУЧНУЮ В МОСКВЕ</span>
+    <span class="ftr__sys">SYSTEM: <i></i> ALL SYSTEMS NOMINAL</span>
+    <a href="#top" data-cursor="UP">НАВЕРХ ↑</a>
+  </div>
+</footer>
+
+</main>
+
+<!-- ================= LIBS ================= -->
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="data/projects.js"></script>
+<script defer src="js/app.js"></script>
+<script type="module" src="js/scene.js"></script>
+</body>
+</html>
