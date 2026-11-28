@@ -24,7 +24,10 @@
     try { fixHeroVisibility(); } catch (e) { console.warn('fx hero-fix', e); }
     try { injectFlips(); } catch (e) { console.warn('fx flips', e); }
     try { injectStack(); } catch (e) { console.warn('fx stack', e); }
+    try { injectCarousel(); } catch (e) { console.warn('fx carousel', e); }
     try { injectDrawer(); } catch (e) { console.warn('fx drawer', e); }
+    try { injectHeaderTools(); } catch (e) { console.warn('fx tools', e); }
+    try { injectTerminal(); } catch (e) { console.warn('fx terminal', e); }
     try { injectRail(); } catch (e) { console.warn('fx rail', e); }
     try { decorateCards(); } catch (e) { console.warn('fx cards', e); }
     try { observeGrid(); } catch (e) { console.warn('fx observer', e); }
@@ -34,6 +37,8 @@
     try { initMonitorFlip(); } catch (e) { console.warn('fx monitor', e); }
     try { initVelocity(); } catch (e) { console.warn('fx velocity', e); }
     try { initParallax(); } catch (e) { console.warn('fx parallax', e); }
+    try { initSoundHooks(); } catch (e) { console.warn('fx sound', e); }
+    try { showBootHint(); } catch (e) { console.warn('fx hint', e); }
     if (HAS_ST) {
       setTimeout(function () { window.ScrollTrigger.refresh(); }, 500);
     }
@@ -309,12 +314,14 @@
       drawer.classList.add('is-open');
       drawer.setAttribute('aria-hidden', 'false');
       if (window.__lenis) window.__lenis.stop();
+      if (window.SFX) window.SFX.play.open();
       closeBtnFocus();
     }
     function close() {
       drawer.classList.remove('is-open');
       drawer.setAttribute('aria-hidden', 'true');
       if (window.__lenis) window.__lenis.start();
+      if (window.SFX) window.SFX.play.close();
       setTimeout(function () { if (!drawer.classList.contains('is-open')) frame.src = 'about:blank'; }, 500);
     }
     function closeBtnFocus() {
@@ -379,8 +386,8 @@
   function injectRail() {
     if ($('.fx-rail')) return;
     var sections = [
-      ['#hero', 'TOP'], ['#radar', 'RADAR'], ['#reel', 'REEL'], ['#archive', 'ARCHIVE'],
-      ['#process', 'PROCESS'], ['#stack', 'STACK'], ['#contact', 'CONTACT']
+      ['#hero', 'TOP'], ['#radar', 'RADAR'], ['#reel', 'REEL'], ['#carousel', '3D'],
+      ['#archive', 'ARCHIVE'], ['#process', 'PROCESS'], ['#stack', 'STACK'], ['#contact', 'CONTACT']
     ].filter(function (s) { return $(s[0]); });
     var rail = document.createElement('nav');
     rail.className = 'fx-rail';
@@ -561,6 +568,437 @@
         });
       });
     });
+  }
+
+  /* ---------------------------------------------------------
+     13. 3D PROJECT CAROUSEL
+  --------------------------------------------------------- */
+  function injectCarousel() {
+    if ($('#carousel') || !$('#reel')) return;
+    var projects = (window.__DROOG_PROJECTS__ && window.__DROOG_PROJECTS__.projects) || [];
+    if (!projects.length) return;
+
+    var HUES = {
+      'Строительство': 152, 'Авто': 8, 'Медицина': 168, 'Мебель': 34,
+      'Логистика': 202, 'B2B': 268, 'Красота': 330, 'Юристы': 216, 'Бизнес': 186
+    };
+    var picked = [], cats = {};
+    projects.forEach(function (p) {
+      var c = p.category || 'Бизнес';
+      if (!cats[c]) { cats[c] = 1; picked.push(p); }
+    });
+    projects.forEach(function (p) { if (picked.length < 12 && picked.indexOf(p) === -1) picked.push(p); });
+    picked = picked.slice(0, 12);
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, function (m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+      });
+    }
+
+    var section = document.createElement('section');
+    section.className = 'fx-carousel section';
+    section.id = 'carousel';
+    section.innerHTML =
+      '<div class="section__head"><span class="section__num">03</span>' +
+      '<h2 class="section__title glitch" data-text="3D КАРУСЕЛЬ">3D КАРУСЕЛЬ</h2>' +
+      '<p class="section__lead">Проекты в объёме: тяните сцену, листайте стрелками или включите автовращение. Клик по карточке — открыть живой сайт.</p></div>' +
+      '<div class="fx-carousel__stage" id="fxCarStage"><div class="fx-carousel__ring" id="fxCarRing">' +
+      picked.map(function (p, i) {
+        var h = HUES[p.category] || (150 + i * 29) % 360;
+        var tags = (p.tags || []).slice(0, 3).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
+        return '<article class="fx-carousel__card" style="--h:' + h + '">' +
+          '<span class="fx-carousel__num">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<div class="fx-carousel__top"><b>' + String(i + 1).padStart(2, '0') + ' / ' + String(picked.length).padStart(2, '0') + '</b><span>' + esc(p.repo || 'github') + '</span></div>' +
+          '<div class="fx-carousel__body">' +
+          '<span class="fx-carousel__cat">' + esc(p.category || 'Проект') + '</span>' +
+          '<h3 class="fx-carousel__title">' + esc(p.title || p.slug) + '</h3>' +
+          '<p class="fx-carousel__company">' + esc(p.company || '') + '</p>' +
+          '<div class="fx-carousel__tags">' + tags + '</div>' +
+          '<a class="fx-carousel__go" href="' + esc(p.url) + '" target="_blank" rel="noopener">Смотреть сайт <i>↗</i></a>' +
+          '</div></article>';
+      }).join('') +
+      '</div></div>' +
+      '<div class="fx-carousel__controls">' +
+      '<button class="fx-carousel__btn" id="fxCarPrev" type="button" aria-label="Предыдущий проект">◀</button>' +
+      '<button class="fx-carousel__btn is-active" id="fxCarAuto" type="button" aria-label="Автовращение">AUTO</button>' +
+      '<span class="fx-carousel__counter"><b id="fxCarIndex">01</b> / ' + String(picked.length).padStart(2, '0') + '</span>' +
+      '<button class="fx-carousel__btn" id="fxCarNext" type="button" aria-label="Следующий проект">▶</button>' +
+      '</div>' +
+      '<div class="fx-carousel__hint">drag / ← → / auto-rotate</div>';
+
+    $('#reel').insertAdjacentElement('afterend', section);
+
+    // renumber later sections
+    [['#archive', '04'], ['#process', '05'], ['#stack', '06'], ['#contact', '07']].forEach(function (pair) {
+      var num = $(pair[0] + ' .section__num');
+      if (num) num.textContent = pair[1];
+    });
+
+    var stage = $('#fxCarStage');
+    var ring = $('#fxCarRing');
+    var cards = $$('.fx-carousel__card', ring);
+    var n = cards.length;
+    var step = 360 / n;
+    var angle = 0;
+    var radius = 560;
+    var auto = true;
+    var paused = false;
+    var dragging = false;
+    var suppressClick = false;
+    var startX = 0, startAngle = 0;
+
+    function computeRadius() {
+      var w = stage.clientWidth || window.innerWidth;
+      radius = w < 700 ? 430 : Math.min(820, Math.max(700, w * 0.46));
+    }
+    function layout() {
+      computeRadius();
+      update();
+    }
+    function update() {
+      ring.style.transform = 'rotateY(' + (-angle) + 'deg)';
+      var idx = ((Math.round(angle / step) % n) + n) % n;
+      var idxEl = $('#fxCarIndex');
+      if (idxEl) idxEl.textContent = String(idx + 1).padStart(2, '0');
+      cards.forEach(function (card, i) {
+        var rel = ((i * step - angle) % 360 + 540) % 360 - 180;
+        var front = (Math.cos(rel * Math.PI / 180) + 1) / 2;
+        var scale = (0.84 + front * 0.16).toFixed(3);
+        card.style.transform = 'rotateY(' + (i * step) + 'deg) translateZ(' + radius + 'px) scale(' + scale + ')';
+        card.style.opacity = (0.18 + front * 0.82).toFixed(3);
+        card.style.filter = 'blur(' + ((1 - front) * 2.2).toFixed(1) + 'px) brightness(' + (0.45 + front * 0.65).toFixed(2) + ')';
+        card.style.zIndex = String(Math.round(front * 100));
+      });
+    }
+    function rotateTo(target, dur) {
+      if (HAS_GSAP && !REDUCED) {
+        window.gsap.to({ a: angle }, {
+          a: target, duration: dur || 0.85, ease: 'power3.out',
+          onUpdate: function () { angle = this.targets()[0].a; update(); }
+        });
+      } else { angle = target; update(); }
+      if (window.SFX) window.SFX.play.tick();
+    }
+    function next() { rotateTo(Math.round(angle / step) * step + step, 0.9); }
+    function prev() { rotateTo(Math.round(angle / step) * step - step, 0.9); }
+
+    layout();
+    update();
+    window.addEventListener('resize', layout);
+
+    var prevBtn = $('#fxCarPrev'), nextBtn = $('#fxCarNext'), autoBtn = $('#fxCarAuto');
+    if (prevBtn) prevBtn.addEventListener('click', prev);
+    if (nextBtn) nextBtn.addEventListener('click', next);
+    if (autoBtn) autoBtn.addEventListener('click', function () {
+      auto = !auto;
+      autoBtn.classList.toggle('is-active', auto);
+      autoBtn.textContent = auto ? 'AUTO' : 'MANUAL';
+      if (auto) rotateTo(angle + step, 1.1);
+    });
+
+    var timer = setInterval(function () {
+      if (!auto || paused || dragging || document.hidden) return;
+      rotateTo(Math.round(angle / step) * step + step, 1.2);
+    }, 4200);
+    stage.addEventListener('mouseenter', function () { paused = true; });
+    stage.addEventListener('mouseleave', function () { paused = false; });
+
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('a')) return;
+      dragging = true; paused = true; suppressClick = false;
+      startX = e.clientX; startAngle = angle;
+      stage.classList.add('is-dragging');
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) suppressClick = true;
+      angle = startAngle - dx * 0.3;
+      update();
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false; paused = false;
+      stage.classList.remove('is-dragging');
+      rotateTo(Math.round(angle / step) * step, 0.55);
+      setTimeout(function () { suppressClick = false; }, 60);
+    }
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+    stage.addEventListener('pointerleave', endDrag);
+    stage.addEventListener('click', function (e) {
+      if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  }
+
+  /* ---------------------------------------------------------
+     14. TERMINAL
+  --------------------------------------------------------- */
+  function injectTerminal() {
+    if ($('#fxTerm')) return;
+    var term = document.createElement('div');
+    term.className = 'fx-term';
+    term.id = 'fxTerm';
+    term.innerHTML =
+      '<div class="fx-term__backdrop" data-term-close></div>' +
+      '<div class="fx-term__win">' +
+      '<div class="fx-term__bar"><div class="fx-term__dots"><i></i><i></i><i></i></div>' +
+      '<span>droog@portfolio — <b>~</b></span>' +
+      '<button class="fx-term__close" type="button" data-term-close aria-label="Закрыть">✕</button></div>' +
+      '<div class="fx-term__body" id="fxTermBody"></div>' +
+      '<div class="fx-term__prompt"><span>droog@portfolio:~$</span><input id="fxTermInput" autocomplete="off" spellcheck="false" aria-label="Команда"></div>' +
+      '<div class="fx-term__hint">help — команды · ↑/↓ — история · exit — закрыть · ~ — переключить</div>' +
+      '</div>';
+    document.body.appendChild(term);
+
+    var body = $('#fxTermBody', term);
+    var input = $('#fxTermInput', term);
+    var isOpen = false;
+    var history = [], hIndex = 0;
+    var projects = (window.__DROOG_PROJECTS__ && window.__DROOG_PROJECTS__.projects) || [];
+
+    function line(text, cls) {
+      var div = document.createElement('div');
+      div.className = 'fx-term__line' + (cls ? ' ' + cls : '');
+      div.textContent = text;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+    function html(htmlText, cls) {
+      var div = document.createElement('div');
+      div.className = 'fx-term__line' + (cls ? ' ' + cls : '');
+      div.innerHTML = htmlText;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+    function banner() {
+      line('  ____  ____   ___   ___  ____ ', 'fx-term__ascii');
+      line(' |  _ \\|  _ \\ / _ \\ / _ \\/ ___|', 'fx-term__ascii');
+      line(' | | | | |_) | | | | | | | |  _ ', 'fx-term__ascii');
+      line(' | |_| |  _ <| |_| | |_| | |_| |', 'fx-term__ascii');
+      line(' |____/|_| \\_\\\\___/ \\___/ \\____|  v4.2.6', 'fx-term__ascii');
+      line('');
+      line('Добро пожаловать в терминал DROOG.DIGITAL.', 'hi');
+      line('Введите help — список команд. Или just hire me ;)', 'dim');
+      line('');
+    }
+    function openTerm() {
+      if (isOpen) return;
+      isOpen = true;
+      term.classList.add('is-open');
+      if (window.__lenis) window.__lenis.stop();
+      if (window.SFX) window.SFX.play.open();
+      if (!term.dataset.init) { term.dataset.init = '1'; banner(); }
+      setTimeout(function () { input.focus({ preventScroll: true }); }, 220);
+    }
+    function closeTerm() {
+      if (!isOpen) return;
+      isOpen = false;
+      term.classList.remove('is-open');
+      if (window.__lenis) window.__lenis.start();
+      if (window.SFX) window.SFX.play.close();
+    }
+    window.__fxTerminal = { open: openTerm, close: closeTerm, toggle: function () { isOpen ? closeTerm() : openTerm(); } };
+
+    $$('[data-term-close]', term).forEach(function (b) { b.addEventListener('click', closeTerm); });
+
+    function toggleLayer(id, label) {
+      var el = document.getElementById(id);
+      if (!el) { line(label + ': слой не найден', 'err'); return; }
+      var visible = getComputedStyle(el).display !== 'none' && getComputedStyle(el).opacity !== '0';
+      el.style.display = visible ? 'none' : '';
+      el.style.opacity = visible ? '0' : '';
+      line(label + ': ' + (visible ? 'OFF' : 'ON'), 'hi');
+    }
+
+    function exec(raw) {
+      var cmd = raw.trim();
+      if (!cmd) return;
+      line('droog@portfolio:~$ ' + cmd, 'cmd');
+      history.push(cmd); hIndex = history.length;
+      var parts = cmd.split(/\s+/);
+      var c = parts[0].toLowerCase();
+      if (window.SFX) window.SFX.play.tick();
+
+      switch (c) {
+        case 'help':
+          line('Доступные команды:', 'hi');
+          line('  about            — кто я и что делаю');
+          line('  projects         — 12 проектов с номерами');
+          line('  open <n>         — открыть проект №n в новой вкладке');
+          line('  price            — тарифы и сроки');
+          line('  contact          — контакты');
+          line('  sound on|off     — звук интерфейса');
+          line('  planets on|off   — фоновые планеты');
+          line('  matrix on|off    — матричный дождь');
+          line('  three on|off     — 3D-ядро в hero');
+          line('  glitch           — глитч-вспышка');
+          line('  hire             — письмо мне');
+          line('  sudo / whoami / clear / exit');
+          line('');
+          break;
+        case 'about':
+          line('DROOG.DIGITAL — цифровая мастерская в Москве.', 'hi');
+          line('Проектирую сайты и интерфейсы: стратегия, дизайн, код, запуск.');
+          line('Стек: GSAP, ScrollTrigger, Three.js, Vanilla-Tilt, Lenis, Telegram Bot API.');
+          line('40+ живых макетов, 6 ниш, запуск от 3 дней (экспресс — за 1 час).');
+          line('');
+          break;
+        case 'whoami':
+          line('guest@droog.digital — доступ: read / hire / wow', 'hi');
+          break;
+        case 'projects':
+          line('Архив проектов (первые 12):', 'hi');
+          projects.slice(0, 12).forEach(function (p, i) {
+            line('  ' + String(i + 1).padStart(2, '0') + '. ' + p.title + ' — ' + (p.category || '') + ' — ' + p.url, 'dim');
+          });
+          line('open <n> — открыть в новой вкладке', 'dim');
+          break;
+        case 'open':
+        case 'demo': {
+          var idx = parseInt(parts[1], 10) - 1;
+          if (isNaN(idx) || !projects[idx]) { line('Укажите номер: open 3', 'err'); break; }
+          line('Открываю: ' + projects[idx].title, 'hi');
+          window.open(projects[idx].url, '_blank', 'noopener');
+          break;
+        }
+        case 'price':
+          line('Тарифы:', 'hi');
+          line('  Экспресс-лендинг — 19 900 ₽ (запуск сегодня)');
+          line('  Сайт с заявками в Telegram — 34 900 ₽');
+          line('  Полный комплект — 59 900 ₽');
+          line('Экспресс-условия: https://droogdkpw-commits.github.io/my-portfolio/express/', 'dim');
+          break;
+        case 'contact':
+          html('Email: <a href="mailto:taknadavlad@gmail.com">taknadavlad@gmail.com</a><br>Портфолио: <a href="https://droogdkpw-commits.github.io/my-portfolio/" target="_blank" rel="noopener">droogdkpw-commits.github.io/my-portfolio</a>', 'hi');
+          line('Москва / удалённо · пн–сб 10:00–22:00 MSK');
+          break;
+        case 'sound':
+          if (!window.SFX) { line('Звук недоступен в этом браузере', 'err'); break; }
+          if (parts[1] === 'on' && !window.SFX.isOn()) line('sound: ' + (window.SFX.toggle() ? 'ON' : 'OFF'), 'hi');
+          else if (parts[1] === 'off' && window.SFX.isOn()) line('sound: ' + (window.SFX.toggle() ? 'ON' : 'OFF'), 'hi');
+          else line('sound: ' + (window.SFX.isOn() ? 'ON' : 'OFF'), 'hi');
+          updateSoundBtn();
+          break;
+        case 'planets': toggleLayer('planets', 'planets'); break;
+        case 'matrix': toggleLayer('matrix', 'matrix'); break;
+        case 'three': toggleLayer('three', 'three'); break;
+        case 'glitch':
+          document.body.classList.add('fx-glitch');
+          setTimeout(function () { document.body.classList.remove('fx-glitch'); }, 1600);
+          line('Глитч запущен.', 'hi');
+          break;
+        case 'hire':
+          line('Открываю письмо...', 'hi');
+          window.location.href = 'mailto:taknadavlad@gmail.com?subject=' + encodeURIComponent('Хочу сайт — терминал DROOG') + '&body=' + encodeURIComponent('Здравствуйте! Хочу обсудить сайт.\n\nЗадача: \nСроки: \nБюджет: ');
+          break;
+        case 'sudo':
+          line('sudo: доступ запрещён. Попробуйте hire ;)', 'err');
+          break;
+        case 'clear':
+          body.innerHTML = '';
+          break;
+        case 'exit':
+          closeTerm();
+          break;
+        default:
+          line('command not found: ' + c + '. Введите help.', 'err');
+      }
+    }
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var value = input.value;
+        input.value = '';
+        exec(value);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (hIndex > 0) { hIndex--; input.value = history[hIndex] || ''; }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (hIndex < history.length - 1) { hIndex++; input.value = history[hIndex] || ''; }
+        else { hIndex = history.length; input.value = ''; }
+      } else if (e.key === 'Escape') {
+        closeTerm();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (e.code === 'Backquote' && !/INPUT|TEXTAREA|SELECT/.test(tag)) {
+        e.preventDefault();
+        isOpen ? closeTerm() : openTerm();
+      }
+      if (e.key === 'Escape' && isOpen) closeTerm();
+    });
+
+    term.addEventListener('click', function (e) {
+      if (e.target === term || e.target.classList.contains('fx-term__backdrop')) closeTerm();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     15. HEADER TOOLS (sound + terminal)
+  --------------------------------------------------------- */
+  function updateSoundBtn() {
+    var btn = $('#fxSnd');
+    if (!btn || !window.SFX) return;
+    var on = window.SFX.isOn();
+    btn.classList.toggle('is-off', !on);
+    var label = btn.querySelector('span');
+    if (label) label.textContent = on ? 'SND' : 'MUTE';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function injectHeaderTools() {
+    var meta = $('.hdr__meta');
+    if (!meta || $('.hdr__tools')) return;
+    var tools = document.createElement('div');
+    tools.className = 'hdr__tools';
+    tools.innerHTML =
+      '<button class="hdr__tool" id="fxSnd" type="button" aria-label="Звук" title="Звук интерфейса"><i></i><span>SND</span></button>' +
+      '<button class="hdr__tool" id="fxTermBtn" type="button" aria-label="Терминал" title="Терминал (~)">&gt;_</button>';
+    meta.insertBefore(tools, meta.firstChild);
+    updateSoundBtn();
+    var snd = $('#fxSnd');
+    if (snd) snd.addEventListener('click', function () {
+      if (!window.SFX) return;
+      window.SFX.toggle();
+      updateSoundBtn();
+    });
+    var termBtn = $('#fxTermBtn');
+    if (termBtn) termBtn.addEventListener('click', function () {
+      if (window.__fxTerminal) window.__fxTerminal.open();
+    });
+  }
+
+  /* ---------------------------------------------------------
+     16. SOUND HOOKS + BOOT HINT
+  --------------------------------------------------------- */
+  function initSoundHooks() {
+    if (!window.SFX) return;
+    $$('.fx-flip').forEach(function (card) {
+      card.addEventListener('mouseenter', function () { window.SFX.play.flip(); });
+      card.addEventListener('click', function () { window.SFX.play.flip(); });
+    });
+    $$('.fx-carousel__btn').forEach(function (btn) {
+      btn.addEventListener('click', function () { window.SFX.play.tick(); });
+    });
+  }
+
+  function showBootHint() {
+    setTimeout(function () {
+      if ($('.fx-toast-hint')) return;
+      var el = document.createElement('div');
+      el.className = 'fx-toast-hint';
+      el.innerHTML = 'нажмите <kbd>~</kbd> — терминал · наведите на 3D-карточки — звук';
+      document.body.appendChild(el);
+      requestAnimationFrame(function () { el.classList.add('is-on'); });
+      setTimeout(function () { el.classList.remove('is-on'); }, 9000);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 9800);
+    }, 4200);
   }
 
   /* ---------------------------------------------------------
