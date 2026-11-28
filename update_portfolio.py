@@ -151,8 +151,16 @@ def write_index(owner: str, content: str, sha: str) -> None:
     log("index.html обновлён (коммит создан)")
 
 
+def get_owner() -> str:
+    """Владелец аккаунта: из GITHUB_REPOSITORY (Actions) или из /user (локально)."""
+    env = os.environ.get("GITHUB_REPOSITORY")  # формат "owner/repo"
+    if env and "/" in env:
+        return env.split("/")[0]
+    return api("GET", "/user")["login"]
+
+
 def main() -> int:
-    owner = api("GET", "/user")["login"]
+    owner = get_owner()
     log(f"Аккаунт: {owner}")
 
     repos = list_repos(owner)
