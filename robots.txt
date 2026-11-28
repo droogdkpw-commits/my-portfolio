@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /express/img/
+
+User-agent: Yandex
+Allow: /
+
+Sitemap: https://droogdkpw-commits.github.io/my-portfolio/sitemap.xml
