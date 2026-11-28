@@ -959,6 +959,7 @@
     tools.className = 'hdr__tools';
     tools.innerHTML =
       '<button class="hdr__tool" id="fxSnd" type="button" aria-label="Звук" title="Звук интерфейса"><i></i><span>SND</span></button>' +
+      '<a class="hdr__tool" href="https://t.me/BotAgent333pomogy_bot" target="_blank" rel="noopener" aria-label="Telegram" title="Написать в Telegram">TG</a>' +
       '<button class="hdr__tool" id="fxTermBtn" type="button" aria-label="Терминал" title="Терминал (~)">&gt;_</button>';
     meta.insertBefore(tools, meta.firstChild);
     updateSoundBtn();
